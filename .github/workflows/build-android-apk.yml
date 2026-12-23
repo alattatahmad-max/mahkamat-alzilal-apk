@@ -48,13 +48,22 @@ jobs:
             cp public/pwa-512x512.png android/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png
             cp public/pwa-512x512.png android/app/src/main/res/mipmap-xxxhdpi/ic_launcher_round.png
           fi
+          if [ -f "public/pwa-maskable-512x512.png" ]; then
+            cp public/pwa-maskable-512x512.png android/app/src/main/res/mipmap-xxxhdpi/ic_launcher_foreground.png
+          elif [ -f "public/pwa-512x512.png" ]; then
+            cp public/pwa-512x512.png android/app/src/main/res/mipmap-xxxhdpi/ic_launcher_foreground.png
+          fi
+          printf '%s\n' \
+            '<?xml version="1.0" encoding="utf-8"?>' \
+            '<resources>' \
+            '    <color name="ic_launcher_background">#0D0B0A</color>' \
+            '</resources>' > android/app/src/main/res/values/ic_launcher_background.xml
           printf '%s\n' \
             '<?xml version="1.0" encoding="utf-8"?>' \
             '<resources>' \
             '    <color name="colorPrimary">#0D0B0A</color>' \
             '    <color name="colorPrimaryDark">#0D0B0A</color>' \
             '    <color name="colorAccent">#C9A255</color>' \
-            '    <color name="ic_launcher_background">#0D0B0A</color>' \
             '</resources>' > android/app/src/main/res/values/colors.xml
 
       - name: Accept Android SDK licenses
@@ -64,7 +73,7 @@ jobs:
         working-directory: android
         run: |
           chmod +x gradlew
-          ./gradlew assembleDebug --no-daemon
+          ./gradlew assembleDebug --no-daemon --stacktrace
 
       - name: Rename APK output
         run: |
