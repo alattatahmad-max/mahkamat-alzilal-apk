@@ -1,0 +1,6 @@
+{
+  "name": "ميزان العدالة - لعبة المحكمة وحل القضايا",
+  "description": "لعبة تحقيق وحل قضايا ومحكمة تفاعلية بالأدلة والشهود، مع نظام تقييم سمعة القاضي وتدرج صعوبة القضايا حسب مستوى اللاعب.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

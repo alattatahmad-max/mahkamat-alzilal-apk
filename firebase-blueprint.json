@@ -1,0 +1,307 @@
+{
+  "entities": {
+    "JudgeUserProfile": {
+      "title": "JudgeUserProfile",
+      "description": "Private authenticated judge profile storing progression, reputation, stars, and sound preferences.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the owning player.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "description": "Judge display name shown inside the game.",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "reputation": {
+          "type": "number",
+          "description": "Current judge reputation score from 0 to 100."
+        },
+        "xp": {
+          "type": "number",
+          "description": "Total experience points accumulated."
+        },
+        "stars": {
+          "type": "number",
+          "description": "Total stars earned (+10 per correctly solved case)."
+        },
+        "level": {
+          "type": "number",
+          "description": "Current judicial level."
+        },
+        "rankTitle": {
+          "type": "string",
+          "description": "Arabic judicial rank title matching current XP.",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "totalCasesRuled": {
+          "type": "number",
+          "description": "Total number of verdicts issued."
+        },
+        "correctRulings": {
+          "type": "number",
+          "description": "Total number of correct verdicts."
+        },
+        "wrongRulings": {
+          "type": "number",
+          "description": "Total number of wrongful verdicts."
+        },
+        "currentStreak": {
+          "type": "number",
+          "description": "Current consecutive correct verdict streak."
+        },
+        "bestStreak": {
+          "type": "number",
+          "description": "Best consecutive correct verdict streak."
+        },
+        "solvedCaseIds": {
+          "type": "array",
+          "description": "Bounded list of most recent solved case identifiers (max 100)."
+        },
+        "masteredCaseIds": {
+          "type": "array",
+          "description": "Bounded list of most recent correctly mastered case identifiers (max 100)."
+        },
+        "reputationHistory": {
+          "type": "array",
+          "description": "Bounded list of last 20 reputation snapshots (0..100)."
+        },
+        "isSuspended": {
+          "type": "boolean",
+          "description": "Whether the judge is currently suspended at 0 reputation."
+        },
+        "soundEnabled": {
+          "type": "boolean",
+          "description": "Whether courtroom audio effects are enabled."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the cloud profile was first created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of the latest profile update."
+        }
+      },
+      "required": [
+        "ownerId",
+        "displayName",
+        "reputation",
+        "xp",
+        "stars",
+        "level",
+        "rankTitle",
+        "totalCasesRuled",
+        "correctRulings",
+        "wrongRulings",
+        "currentStreak",
+        "bestStreak",
+        "solvedCaseIds",
+        "masteredCaseIds",
+        "reputationHistory",
+        "isSuspended",
+        "soundEnabled",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "VerdictAuditRecord": {
+      "title": "VerdictAuditRecord",
+      "description": "Immutable audit record of a single verdict issued by the authenticated judge.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the judge who issued the verdict.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "caseId": {
+          "type": "string",
+          "description": "Case identifier.",
+          "minLength": 1,
+          "maxLength": 120,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "caseNumber": {
+          "type": "string",
+          "description": "Formatted Arabic case number.",
+          "minLength": 1,
+          "maxLength": 32
+        },
+        "caseTitle": {
+          "type": "string",
+          "description": "Title of the case.",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "difficultyScore": {
+          "type": "number",
+          "description": "Numeric difficulty score between 1 and 5."
+        },
+        "difficultyLabel": {
+          "type": "string",
+          "description": "Arabic difficulty label.",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "timestampLabel": {
+          "type": "string",
+          "description": "Human-readable Arabic verdict date/time label.",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "chosenVerdictType": {
+          "type": "string",
+          "enum": ["convict_suspect", "acquit_all"],
+          "description": "Whether the judge convicted a suspect or acquitted all suspects."
+        },
+        "chosenSuspectName": {
+          "type": "string",
+          "description": "Display name of the chosen ruling outcome.",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "actualOutcomeLabel": {
+          "type": "string",
+          "description": "True outcome label revealed after the verdict.",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "isCorrect": {
+          "type": "boolean",
+          "description": "Whether the ruling matched the true solution."
+        },
+        "rulingQuality": {
+          "type": "string",
+          "description": "Arabic classification of ruling quality.",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "reputationBefore": {
+          "type": "number",
+          "description": "Judge reputation before the ruling (0..100)."
+        },
+        "reputationAfter": {
+          "type": "number",
+          "description": "Judge reputation after the ruling (0..100)."
+        },
+        "reputationDelta": {
+          "type": "number",
+          "description": "Signed change in reputation (-100..100)."
+        },
+        "xpEarned": {
+          "type": "number",
+          "description": "Experience points earned from the case."
+        },
+        "starsEarned": {
+          "type": "number",
+          "description": "Stars earned from the case (10 on correct verdict, 0 otherwise)."
+        },
+        "contradictionsFound": {
+          "type": "number",
+          "description": "Count of witness contradictions proven."
+        },
+        "totalContradictions": {
+          "type": "number",
+          "description": "Total contradictions available in the case."
+        },
+        "evidenceInspected": {
+          "type": "number",
+          "description": "Count of evidence items deep-inspected."
+        },
+        "decisiveEvidenceChecked": {
+          "type": "number",
+          "description": "Count of decisive evidence items deep-inspected."
+        },
+        "totalDecisiveEvidence": {
+          "type": "number",
+          "description": "Total decisive evidence items in the case."
+        },
+        "hastyPenaltyApplied": {
+          "type": "boolean",
+          "description": "Whether the hasty ruling penalty was triggered."
+        },
+        "courtroomMistakes": {
+          "type": "number",
+          "description": "Count of wrong objections made during cross-examination."
+        },
+        "mistakePenaltyApplied": {
+          "type": "number",
+          "description": "Total reputation deducted for courtroom mistakes."
+        },
+        "truthExplanation": {
+          "type": "string",
+          "description": "Full explanation of what truly occurred.",
+          "minLength": 1,
+          "maxLength": 2000
+        },
+        "judicialLesson": {
+          "type": "string",
+          "description": "Key judicial lesson summarizing the case.",
+          "minLength": 1,
+          "maxLength": 1000
+        },
+        "isSuspendedAfterVerdict": {
+          "type": "boolean",
+          "description": "Whether this ruling caused judge suspension."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the audit record was stored."
+        }
+      },
+      "required": [
+        "ownerId",
+        "caseId",
+        "caseNumber",
+        "caseTitle",
+        "difficultyScore",
+        "difficultyLabel",
+        "timestampLabel",
+        "chosenVerdictType",
+        "chosenSuspectName",
+        "actualOutcomeLabel",
+        "isCorrect",
+        "rulingQuality",
+        "reputationBefore",
+        "reputationAfter",
+        "reputationDelta",
+        "xpEarned",
+        "starsEarned",
+        "contradictionsFound",
+        "totalContradictions",
+        "evidenceInspected",
+        "decisiveEvidenceChecked",
+        "totalDecisiveEvidence",
+        "hastyPenaltyApplied",
+        "courtroomMistakes",
+        "mistakePenaltyApplied",
+        "truthExplanation",
+        "judicialLesson",
+        "isSuspendedAfterVerdict",
+        "createdAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/JudgeUserProfile" },
+      "description": "Private owner-only judge profile document storing stats, reputation, XP, and stars (no PII email stored)."
+    },
+    "/users/{userId}/verdicts/{verdictId}": {
+      "schema": { "$ref": "#/entities/VerdictAuditRecord" },
+      "description": "Owner-only immutable verdict history records stored as a bounded subcollection."
+    }
+  }
+}

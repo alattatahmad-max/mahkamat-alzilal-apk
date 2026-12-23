@@ -1,0 +1,296 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Pillar 1 / Global Safety Net: Default-deny catch-all
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // ─── Global Hardened Primitives ───
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedUser() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isOwner(userId) {
+      return isVerifiedUser() && request.auth.uid == userId;
+    }
+
+    function isValidString(val, minLen, maxLen) {
+      return val is string && val.size() >= minLen && val.size() <= maxLen;
+    }
+
+    function isBoundedInt(val, minVal, maxVal) {
+      return val is int && val >= minVal && val <= maxVal;
+    }
+
+    function isValidBoundedStringList(arr, maxSize) {
+      return arr is list && arr.size() <= maxSize && (arr.size() == 0 || (arr[0] is string && arr[0].size() <= 120));
+    }
+
+    function isValidReputationHistory(arr) {
+      return arr is list && arr.size() >= 1 && arr.size() <= 20 && arr[0] is int && arr[0] >= 0 && arr[0] <= 100;
+    }
+
+    // ─── Validation Blueprint: JudgeUserProfile ───
+    function isValidJudgeProfile(data, userId) {
+      return data.keys().hasAll([
+          'ownerId',
+          'displayName',
+          'reputation',
+          'xp',
+          'stars',
+          'level',
+          'rankTitle',
+          'totalCasesRuled',
+          'correctRulings',
+          'wrongRulings',
+          'currentStreak',
+          'bestStreak',
+          'solvedCaseIds',
+          'masteredCaseIds',
+          'reputationHistory',
+          'isSuspended',
+          'soundEnabled',
+          'createdAt',
+          'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'ownerId',
+          'displayName',
+          'reputation',
+          'xp',
+          'stars',
+          'level',
+          'rankTitle',
+          'totalCasesRuled',
+          'correctRulings',
+          'wrongRulings',
+          'currentStreak',
+          'bestStreak',
+          'solvedCaseIds',
+          'masteredCaseIds',
+          'reputationHistory',
+          'isSuspended',
+          'soundEnabled',
+          'createdAt',
+          'updatedAt'
+        ])
+        && data.ownerId == userId
+        && data.ownerId == request.auth.uid
+        && isValidId(data.ownerId)
+        && isValidString(data.displayName, 1, 40)
+        && isBoundedInt(data.reputation, 0, 100)
+        && isBoundedInt(data.xp, 0, 10000000)
+        && isBoundedInt(data.stars, 0, 10000000)
+        && isBoundedInt(data.level, 1, 100)
+        && isValidString(data.rankTitle, 1, 40)
+        && isBoundedInt(data.totalCasesRuled, 0, 100000)
+        && isBoundedInt(data.correctRulings, 0, 100000)
+        && isBoundedInt(data.wrongRulings, 0, 100000)
+        && isBoundedInt(data.currentStreak, 0, 100000)
+        && isBoundedInt(data.bestStreak, 0, 100000)
+        && isValidBoundedStringList(data.solvedCaseIds, 100)
+        && isValidBoundedStringList(data.masteredCaseIds, 100)
+        && isValidReputationHistory(data.reputationHistory)
+        && data.isSuspended is bool
+        && data.soundEnabled is bool
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    // ─── Validation Blueprint: VerdictAuditRecord ───
+    function isValidVerdictRecord(data, userId) {
+      return data.keys().hasAll([
+          'ownerId',
+          'caseId',
+          'caseNumber',
+          'caseTitle',
+          'difficultyScore',
+          'difficultyLabel',
+          'timestampLabel',
+          'chosenVerdictType',
+          'chosenSuspectName',
+          'actualOutcomeLabel',
+          'isCorrect',
+          'rulingQuality',
+          'reputationBefore',
+          'reputationAfter',
+          'reputationDelta',
+          'xpEarned',
+          'starsEarned',
+          'contradictionsFound',
+          'totalContradictions',
+          'evidenceInspected',
+          'decisiveEvidenceChecked',
+          'totalDecisiveEvidence',
+          'hastyPenaltyApplied',
+          'courtroomMistakes',
+          'mistakePenaltyApplied',
+          'truthExplanation',
+          'judicialLesson',
+          'isSuspendedAfterVerdict',
+          'createdAt'
+        ])
+        && data.keys().hasOnly([
+          'ownerId',
+          'caseId',
+          'caseNumber',
+          'caseTitle',
+          'difficultyScore',
+          'difficultyLabel',
+          'timestampLabel',
+          'chosenVerdictType',
+          'chosenSuspectName',
+          'actualOutcomeLabel',
+          'isCorrect',
+          'rulingQuality',
+          'reputationBefore',
+          'reputationAfter',
+          'reputationDelta',
+          'xpEarned',
+          'starsEarned',
+          'contradictionsFound',
+          'totalContradictions',
+          'evidenceInspected',
+          'decisiveEvidenceChecked',
+          'totalDecisiveEvidence',
+          'hastyPenaltyApplied',
+          'courtroomMistakes',
+          'mistakePenaltyApplied',
+          'truthExplanation',
+          'judicialLesson',
+          'isSuspendedAfterVerdict',
+          'createdAt'
+        ])
+        && data.ownerId == userId
+        && data.ownerId == request.auth.uid
+        && isValidId(data.ownerId)
+        && isValidId(data.caseId)
+        && isValidString(data.caseNumber, 1, 32)
+        && isValidString(data.caseTitle, 1, 120)
+        && isBoundedInt(data.difficultyScore, 1, 5)
+        && isValidString(data.difficultyLabel, 1, 40)
+        && isValidString(data.timestampLabel, 1, 64)
+        && data.chosenVerdictType in ['convict_suspect', 'acquit_all']
+        && isValidString(data.chosenSuspectName, 1, 80)
+        && isValidString(data.actualOutcomeLabel, 1, 100)
+        && data.isCorrect is bool
+        && isValidString(data.rulingQuality, 1, 80)
+        && isBoundedInt(data.reputationBefore, 0, 100)
+        && isBoundedInt(data.reputationAfter, 0, 100)
+        && isBoundedInt(data.reputationDelta, -100, 100)
+        && isBoundedInt(data.xpEarned, 0, 10000)
+        && ((data.isCorrect == true && data.starsEarned == 10) || (data.isCorrect == false && data.starsEarned == 0))
+        && isBoundedInt(data.contradictionsFound, 0, 50)
+        && isBoundedInt(data.totalContradictions, 0, 50)
+        && isBoundedInt(data.evidenceInspected, 0, 50)
+        && isBoundedInt(data.decisiveEvidenceChecked, 0, 50)
+        && isBoundedInt(data.totalDecisiveEvidence, 0, 50)
+        && data.hastyPenaltyApplied is bool
+        && isBoundedInt(data.courtroomMistakes, 0, 50)
+        && isBoundedInt(data.mistakePenaltyApplied, 0, 200)
+        && isValidString(data.truthExplanation, 1, 2000)
+        && isValidString(data.judicialLesson, 1, 1000)
+        && data.isSuspendedAfterVerdict is bool
+        && data.createdAt is timestamp;
+    }
+
+    // ─── /users/{userId} — Private Owner-Only Judge Profile ───
+    match /users/{userId} {
+      allow get: if isValidId(userId) && isOwner(userId);
+      allow list: if false;
+
+      allow create: if isOwner(userId)
+        && isValidId(userId)
+        && isValidJudgeProfile(incoming(), userId)
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+
+      allow update: if isOwner(userId)
+        && isValidId(userId)
+        && isValidJudgeProfile(incoming(), userId)
+        && incoming().ownerId == existing().ownerId
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && (
+          // Action: Rename judge or toggle sound preference
+          incoming().diff(existing()).affectedKeys().hasOnly(['displayName', 'soundEnabled', 'updatedAt'])
+          // Action: Record verdict outcome, progression, or appeal/reset
+          || incoming().diff(existing()).affectedKeys().hasOnly([
+            'reputation',
+            'xp',
+            'stars',
+            'level',
+            'rankTitle',
+            'totalCasesRuled',
+            'correctRulings',
+            'wrongRulings',
+            'currentStreak',
+            'bestStreak',
+            'solvedCaseIds',
+            'masteredCaseIds',
+            'reputationHistory',
+            'isSuspended',
+            'updatedAt'
+          ])
+          // Action: Full career reset keeping displayName & soundEnabled
+          || incoming().diff(existing()).affectedKeys().hasOnly([
+            'displayName',
+            'reputation',
+            'xp',
+            'stars',
+            'level',
+            'rankTitle',
+            'totalCasesRuled',
+            'correctRulings',
+            'wrongRulings',
+            'currentStreak',
+            'bestStreak',
+            'solvedCaseIds',
+            'masteredCaseIds',
+            'reputationHistory',
+            'isSuspended',
+            'soundEnabled',
+            'updatedAt'
+          ])
+        );
+
+      allow delete: if isValidId(userId) && isOwner(userId);
+
+      // ─── /users/{userId}/verdicts/{verdictId} — Immutable Verdict History ───
+      match /verdicts/{verdictId} {
+        allow get: if isValidId(userId) && isValidId(verdictId) && isOwner(userId);
+        allow list: if isOwner(userId) && resource.data.ownerId == request.auth.uid;
+
+        allow create: if isOwner(userId)
+          && isValidId(userId)
+          && isValidId(verdictId)
+          && isValidVerdictRecord(incoming(), userId)
+          && incoming().createdAt == request.time
+          && existsAfter(/databases/$(database)/documents/users/$(userId));
+
+        // Audit records are strictly immutable once issued
+        allow update: if false;
+
+        allow delete: if isValidId(userId) && isValidId(verdictId) && isOwner(userId);
+      }
+    }
+  }
+}

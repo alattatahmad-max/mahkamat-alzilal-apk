@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "studio.ai.mahkamat_alzilal_game.twa",
+      "sha256_cert_fingerprints": [
+        "A4:93:C0:38:84:86:89:BC:59:53:47:17:A1:02:CD:FD:D6:0B:D8:C8:AD:3B:58:93:9E:88:C9:66:DE:B3:97:48"
+      ]
+    }
+  }
+]
