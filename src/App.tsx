@@ -39,6 +39,8 @@ import { CourtroomView } from './components/CourtroomView';
 import { VerdictReportView } from './components/VerdictReportView';
 import { ArchiveView, ProfileView } from './components/ArchiveAndProfileView';
 import { OfflineIndicator } from './components/OfflineIndicator';
+import { UpdateModal } from './components/UpdateModal';
+import { AppVersionInfo, checkForAppUpdate } from './services/updateChecker';
 import { auth, signInWithGoogle, signOutUser } from './firebase';
 import {
   resetCloudProfile,
@@ -53,20 +55,38 @@ function mapAuthErrorToArabic(error: unknown): string {
     typeof error === 'object' && error !== null && 'code' in error
       ? String((error as { code?: unknown }).code)
       : '';
-  switch (code) {
-    case 'auth/popup-closed-by-user':
-      return 'تم إغلاق نافذة تسجيل الدخول قبل إتمام العملية.';
-    case 'auth/cancelled-popup-request':
-      return '';
-    case 'auth/popup-blocked':
-      return 'تم حظر نافذة تسجيل الدخول المنبثقة. يرجى السماح بالنوافذ المنبثقة والمحاولة مجدداً.';
-    case 'auth/network-request-failed':
-      return 'تعذّر الاتصال بخوادم Google. تحقق من اتصالك بالإنترنت.';
-    case 'auth/unauthorized-domain':
-      return 'هذا النطاق غير مصرّح له حالياً بتسجيل الدخول. لا يزال تقدّمك محفوظاً محلياً.';
-    default:
-      return 'تعذّر إتمام المزامنة أو تسجيل الدخول بحساب Google حالياً. حاول مجدداً.';
+  const message =
+    error instanceof Error
+      ? error.message
+      : typeof error === 'string'
+      ? error
+      : '';
+
+  if (
+    code === 'auth/popup-closed-by-user' ||
+    /cancel|canceled|cancelled/i.test(message)
+  ) {
+    return 'تم إلغاء تسجيل الدخول قبل اختيار الحساب.';
   }
+  if (code === 'auth/cancelled-popup-request') {
+    return '';
+  }
+  if (code === 'auth/popup-blocked') {
+    return 'تم حظر نافذة تسجيل الدخول المنبثقة. يرجى السماح بالنوافذ المنبثقة والمحاولة مجدداً.';
+  }
+  if (code === 'auth/network-request-failed' || /network/i.test(message)) {
+    return 'تعذّر الاتصال بخوادم Google. تحقق من اتصالك بالإنترنت.';
+  }
+  if (
+    code === 'auth/missing-id-token' ||
+    /DEVELOPER_ERROR|NoCredentialException|10:|default_web_client_id|reauth/i.test(message)
+  ) {
+    return 'يلزم إكمال ربط بصمة SHA-1 وملف google-services.json في إعدادات Firebase لتفعيل تسجيل الدخول الأصلي بحساب Google داخل الـ APK. بياناتك محفوظة محلياً بأمان.';
+  }
+  if (code === 'auth/unauthorized-domain') {
+    return 'هذا النطاق غير مصرّح له حالياً بتسجيل الدخول. لا يزال تقدّمك محفوظاً محلياً.';
+  }
+  return 'تعذّر إتمام المزامنة أو تسجيل الدخول بحساب Google حالياً. حاول مجدداً.';
 }
 
 export default function App() {
@@ -89,6 +109,8 @@ export default function App() {
   const [authReady, setAuthReady] = useState(false);
   const [isSyncing, setIsSyncing] = useState(false);
   const [authError, setAuthError] = useState<string | null>(null);
+  const [availableUpdate, setAvailableUpdate] = useState<AppVersionInfo | null>(null);
+  const [updateDismissed, setUpdateDismissed] = useState(false);
 
   const profileRef = useRef<JudgeProfile>(profile);
   const lastSyncedUidRef = useRef<string | null>(null);
@@ -101,6 +123,19 @@ export default function App() {
   useEffect(() => {
     courtroomAudio.setEnabled(profile.soundEnabled);
   }, [profile.soundEnabled]);
+
+  // Check for a newer standalone Android APK on launch (no-op on web/PWA)
+  useEffect(() => {
+    let active = true;
+    checkForAppUpdate().then((info) => {
+      if (active && info) {
+        setAvailableUpdate(info);
+      }
+    });
+    return () => {
+      active = false;
+    };
+  }, []);
 
   // Persist judge profile locally
   useEffect(() => {
@@ -706,6 +741,13 @@ export default function App() {
             )}
           </div>
         </div>
+      )}
+
+      {availableUpdate && (availableUpdate.forceUpdate || !updateDismissed) && (
+        <UpdateModal
+          updateInfo={availableUpdate}
+          onDismiss={() => setUpdateDismissed(true)}
+        />
       )}
     </div>
   );

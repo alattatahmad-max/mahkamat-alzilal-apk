@@ -60,9 +60,12 @@ export default defineConfig(({command}) => {
         workbox: {
           maximumFileSizeToCacheInBytes: 5 * 1024 * 1024,
           globPatterns: ['**/*.{js,css,html,ico,png,jpg,svg,woff,woff2}'],
+          globIgnores: ['update.html', 'version.json'],
           navigateFallbackDenylist: [
             /^\/\.well-known\//,
             /^\/privacy\.html$/,
+            /^\/update\.html$/,
+            /^\/version\.json$/,
             /^\/feature-graphic-1024x500\.jpg$/,
           ],
           runtimeCaching: [

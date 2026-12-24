@@ -131,6 +131,7 @@ export interface LegalCase {
   dateLabel: string;
   location: string;
   charge: string;
+  caseCategory?: string;
   requiredLevel: number;
   difficultyScore: 1 | 2 | 3 | 4 | 5;
   difficultyLabel: CaseDifficultyLabel;

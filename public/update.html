@@ -1,0 +1,357 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#0D0B0A" />
+    <meta name="robots" content="noindex, follow" />
+    <title>تحديث اللعبة — محكمة الظلال</title>
+    <link rel="icon" type="image/png" sizes="192x192" href="/pwa-192x192.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Tajawal:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        color-scheme: dark;
+        --bg: #0d0b0a;
+        --surface: #171412;
+        --card: #1d1916;
+        --border: rgba(201, 162, 85, 0.28);
+        --gold: #c9a255;
+        --gold-hover: #d8b56c;
+        --gold-soft: #e5cb94;
+        --text: #f6f0e4;
+        --body: #cfc3b5;
+        --muted: #9e9183;
+        --ok: #67d4ac;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        background-color: var(--bg);
+        color: var(--text);
+        font-family: 'Tajawal', system-ui, -apple-system, sans-serif;
+        line-height: 1.75;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      body {
+        background-image:
+          radial-gradient(circle at 20% 10%, rgba(201, 162, 85, 0.1), transparent 44%),
+          radial-gradient(circle at 80% 88%, rgba(158, 42, 43, 0.08), transparent 46%);
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: calc(20px + env(safe-area-inset-top)) 16px calc(32px + env(safe-area-inset-bottom));
+      }
+
+      .card {
+        width: 100%;
+        max-width: 560px;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 20px;
+        padding: 28px 24px;
+        box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+      }
+
+      .header {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        padding-bottom: 18px;
+        border-bottom: 1px solid rgba(201, 162, 85, 0.16);
+      }
+
+      .icon {
+        width: 56px;
+        height: 56px;
+        border-radius: 14px;
+        border: 1px solid var(--border);
+        object-fit: cover;
+        flex-shrink: 0;
+      }
+
+      h1 {
+        font-family: 'Amiri', serif;
+        font-size: 1.85rem;
+        margin: 0;
+        line-height: 1.25;
+        color: var(--text);
+      }
+
+      .meta {
+        font-size: 0.85rem;
+        color: var(--gold-soft);
+        margin-top: 4px;
+      }
+
+      .lead {
+        color: var(--body);
+        font-size: 0.96rem;
+        margin: 20px 0 18px;
+      }
+
+      .notes-box {
+        background: var(--card);
+        border: 1px solid rgba(201, 162, 85, 0.18);
+        border-radius: 14px;
+        padding: 16px 18px;
+        margin-bottom: 22px;
+      }
+
+      .notes-title {
+        font-size: 0.88rem;
+        font-weight: 700;
+        color: var(--gold-soft);
+        margin: 0 0 10px;
+      }
+
+      .notes-list {
+        margin: 0;
+        padding-right: 18px;
+        color: var(--body);
+        font-size: 0.88rem;
+      }
+
+      .notes-list li {
+        margin-bottom: 6px;
+      }
+
+      .update-btn {
+        display: flex;
+        width: 100%;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        background: var(--gold);
+        color: #0d0b0a;
+        font-weight: 700;
+        font-size: 1.08rem;
+        text-decoration: none;
+        padding: 14px 20px;
+        border-radius: 12px;
+        border: none;
+        cursor: pointer;
+        transition: background-color 0.2s ease, transform 0.15s ease;
+      }
+
+      .update-btn:hover {
+        background: var(--gold-hover);
+      }
+
+      .update-btn:active {
+        transform: scale(0.99);
+      }
+
+      .status {
+        display: none;
+        margin-top: 12px;
+        padding: 10px 14px;
+        border-radius: 10px;
+        background: rgba(103, 212, 172, 0.1);
+        border: 1px solid rgba(103, 212, 172, 0.35);
+        color: var(--ok);
+        font-size: 0.84rem;
+        text-align: center;
+      }
+
+      .status.visible {
+        display: block;
+      }
+
+      .steps {
+        margin-top: 22px;
+        padding-top: 16px;
+        border-top: 1px solid rgba(201, 162, 85, 0.14);
+        font-size: 0.82rem;
+        color: var(--muted);
+      }
+
+      .steps strong {
+        color: var(--body);
+      }
+
+      .links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        justify-content: center;
+        margin-top: 16px;
+      }
+
+      .secondary-link {
+        color: var(--gold-soft);
+        font-size: 0.8rem;
+        text-decoration: none;
+        border: 1px solid rgba(201, 162, 85, 0.25);
+        padding: 7px 14px;
+        border-radius: 8px;
+      }
+
+      .secondary-link:hover {
+        background: rgba(201, 162, 85, 0.1);
+      }
+
+      .footer {
+        margin-top: 18px;
+        text-align: center;
+        font-size: 0.78rem;
+        color: var(--muted);
+      }
+
+      .footer a {
+        color: var(--gold-soft);
+        text-decoration: none;
+      }
+    </style>
+  </head>
+  <body>
+    <main class="card">
+      <div class="header">
+        <img class="icon" src="/pwa-192x192.png" alt="شعار محكمة الظلال" />
+        <div>
+          <h1>تحديث محكمة الظلال</h1>
+          <div class="meta" id="version-meta">جارٍ قراءة بيانات آخر إصدار...</div>
+        </div>
+      </div>
+
+      <p class="lead">
+        اضغط على زر <strong>تحديث</strong> بالأسفل لبدء تنزيل أحدث نسخة APK من اللعبة مباشرة على هاتفك.
+      </p>
+
+      <section class="notes-box" aria-label="تفاصيل التحديث">
+        <p class="notes-title">ما الجديد في آخر إصدار:</p>
+        <ul class="notes-list" id="notes-list">
+          <li>جارٍ تحميل قائمة التحسينات...</li>
+        </ul>
+      </section>
+
+      <a
+        id="download-btn"
+        class="update-btn"
+        href="https://github.com/alattatahmad-max/mahkamat-alzilal-apk/releases/latest/download/mahkamat-alzilal-standalone.apk"
+        download="mahkamat-alzilal-standalone.apk"
+        rel="noopener noreferrer"
+      >
+        <span>تحديث</span>
+      </a>
+
+      <div id="download-status" class="status" role="status">
+        بدأ طلب تنزيل ملف التحديث. راقب شريط الإشعارات في هاتفك ثم افتح ملف APK بعد اكتمال التنزيل.
+      </div>
+
+      <div class="steps">
+        <strong>طريقة التثبيت:</strong>
+        1) اضغط على زر «تحديث» لتنزيل الملف · 2) افتح ملف <code>mahkamat-alzilal-standalone.apk</code> · 3) وافق على «تثبيت» (وإن رفض الهاتف التحديث فوق نسخة قديمة، احذف القديمة أولاً ثم ثبّت الجديدة).
+      </div>
+
+      <div class="links">
+        <a
+          id="releases-link"
+          class="secondary-link"
+          href="https://github.com/alattatahmad-max/mahkamat-alzilal-apk/releases/latest"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          صفحة الإصدارات البديلة
+        </a>
+        <a
+          id="actions-link"
+          class="secondary-link"
+          href="https://github.com/alattatahmad-max/mahkamat-alzilal-apk/actions"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          ملفات البناء في GitHub Actions
+        </a>
+      </div>
+
+      <div class="footer">
+        <a href="/">فتح نسخة الويب</a> · <a href="/privacy.html">سياسة الخصوصية</a>
+      </div>
+    </main>
+
+    <script>
+      (function () {
+        var metaEl = document.getElementById('version-meta');
+        var listEl = document.getElementById('notes-list');
+        var btnEl = document.getElementById('download-btn');
+        var statusEl = document.getElementById('download-status');
+        var releasesEl = document.getElementById('releases-link');
+        var actionsEl = document.getElementById('actions-link');
+
+        function safeHttps(url) {
+          return typeof url === 'string' && /^https:\/\//i.test(url.trim()) ? url.trim() : null;
+        }
+
+        if (btnEl && statusEl) {
+          btnEl.addEventListener('click', function () {
+            statusEl.classList.add('visible');
+          });
+        }
+
+        fetch('/version.json?t=' + Date.now(), { cache: 'no-store' })
+          .then(function (res) {
+            if (!res.ok) throw new Error('HTTP ' + res.status);
+            return res.json();
+          })
+          .then(function (data) {
+            if (metaEl && data.version) {
+              var text = 'الإصدار ' + String(data.version);
+              if (data.releaseDate) {
+                text += ' · ' + String(data.releaseDate);
+              }
+              metaEl.textContent = text;
+            }
+            var dl = safeHttps(data.downloadUrl);
+            if (btnEl && dl) {
+              btnEl.setAttribute('href', dl);
+            }
+            var rel = safeHttps(data.fallbackPageUrl);
+            if (releasesEl && rel) {
+              releasesEl.setAttribute('href', rel);
+            }
+            var act = safeHttps(data.actionsUrl);
+            if (actionsEl && act) {
+              actionsEl.setAttribute('href', act);
+            }
+            if (listEl && Array.isArray(data.notes) && data.notes.length > 0) {
+              while (listEl.firstChild) {
+                listEl.removeChild(listEl.firstChild);
+              }
+              data.notes.slice(0, 8).forEach(function (note) {
+                var li = document.createElement('li');
+                li.textContent = String(note);
+                listEl.appendChild(li);
+              });
+            }
+          })
+          .catch(function () {
+            if (metaEl) {
+              metaEl.textContent = 'آخر إصدار متاح للتنزيل';
+            }
+            if (listEl) {
+              while (listEl.firstChild) {
+                listEl.removeChild(listEl.firstChild);
+              }
+              var li = document.createElement('li');
+              li.textContent = 'اضغط على زر «تحديث» بالأسفل لتنزيل أحدث نسخة متاحة.';
+              listEl.appendChild(li);
+            }
+          });
+      })();
+    </script>
+  </body>
+</html>

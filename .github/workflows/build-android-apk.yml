@@ -8,6 +8,8 @@ on:
 jobs:
   build-apk:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
 
     steps:
       - name: Checkout repository
@@ -40,6 +42,51 @@ jobs:
           fi
           npx cap sync android
 
+      - name: Enable native Google Sign-In dependencies in Capacitor
+        run: |
+          if [ -f "android/variables.gradle" ]; then
+            node -e "
+              const fs = require('fs');
+              let txt = fs.readFileSync('android/variables.gradle', 'utf8');
+              if (!txt.includes('rgcfaIncludeGoogle')) {
+                txt = txt.replace('ext {', 'ext {\n    rgcfaIncludeGoogle = true');
+                fs.writeFileSync('android/variables.gradle', txt);
+              }
+            "
+          fi
+
+      - name: Configure Firebase Android (google-services.json or safe fallback)
+        env:
+          GOOGLE_SERVICES_JSON: ${{ secrets.GOOGLE_SERVICES_JSON }}
+        run: |
+          if [ -f "android-config/google-services.json" ]; then
+            echo "Using android-config/google-services.json"
+            cp android-config/google-services.json android/app/google-services.json
+          elif [ -n "$GOOGLE_SERVICES_JSON" ]; then
+            echo "Using GOOGLE_SERVICES_JSON secret"
+            printf '%s' "$GOOGLE_SERVICES_JSON" > android/app/google-services.json
+          else
+            echo "No google-services.json supplied yet; generating safe fallback Firebase resources"
+            node -e "
+              const fs = require('fs');
+              const cfg = JSON.parse(fs.readFileSync('firebase-applet-config.json', 'utf8'));
+              const esc = (s) => String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+              const xml = [
+                '<?xml version=\"1.0\" encoding=\"utf-8\"?>',
+                '<resources>',
+                '    <string name=\"google_app_id\" translatable=\"false\">' + esc(cfg.appId) + '</string>',
+                '    <string name=\"google_api_key\" translatable=\"false\">' + esc(cfg.apiKey) + '</string>',
+                '    <string name=\"project_id\" translatable=\"false\">' + esc(cfg.projectId) + '</string>',
+                '    <string name=\"gcm_defaultSenderId\" translatable=\"false\">' + esc(cfg.messagingSenderId) + '</string>',
+                '    <string name=\"google_storage_bucket\" translatable=\"false\">' + esc(cfg.storageBucket) + '</string>',
+                '    <string name=\"default_web_client_id\" translatable=\"false\">' + esc(cfg.oAuthClientId) + '</string>',
+                '</resources>'
+              ].join('\n') + '\n';
+              fs.mkdirSync('android/app/src/main/res/values', { recursive: true });
+              fs.writeFileSync('android/app/src/main/res/values/firebase_fallback.xml', xml);
+            "
+          fi
+
       - name: Apply app icons and dark obsidian theme colors
         run: |
           mkdir -p android/app/src/main/res/mipmap-xxxhdpi
@@ -69,19 +116,81 @@ jobs:
       - name: Accept Android SDK licenses
         run: yes | sdkmanager --licenses >/dev/null 2>&1 || true
 
+      - name: Configure optional fixed signing keystore
+        id: keystore
+        env:
+          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          if [ -n "$ANDROID_KEYSTORE_BASE64" ] && [ -n "$ANDROID_KEYSTORE_PASSWORD" ] && [ -n "$ANDROID_KEY_ALIAS" ]; then
+            mkdir -p "$HOME/.android"
+            echo "$ANDROID_KEYSTORE_BASE64" | base64 --decode > "$HOME/.android/debug.keystore"
+            echo "custom=true" >> "$GITHUB_OUTPUT"
+            echo "Using fixed keystore from GitHub Secrets (SHA-1 stays constant across builds)"
+          else
+            echo "custom=false" >> "$GITHUB_OUTPUT"
+            echo "No custom keystore secret set; using runner debug keystore"
+          fi
+
       - name: Build standalone APK
         working-directory: android
+        env:
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
         run: |
           chmod +x gradlew
           ./gradlew assembleDebug --no-daemon --stacktrace
 
-      - name: Rename APK output
+      - name: Rename APK output and export SHA-1 fingerprint
         run: |
           cp android/app/build/outputs/apk/debug/app-debug.apk mahkamat-alzilal-standalone.apk
+          touch apk-fingerprint.txt
+          if [ -f "$HOME/.android/debug.keystore" ]; then
+            keytool -list -v -keystore "$HOME/.android/debug.keystore" -alias androiddebugkey -storepass android -keypass android | grep -E "SHA1:|SHA256:" > apk-fingerprint.txt || true
+          fi
+          {
+            echo "### APK Signing Fingerprints"
+            echo '```'
+            cat apk-fingerprint.txt
+            echo '```'
+            if [ -f "android/app/google-services.json" ]; then
+              echo "✅ Native Firebase google-services.json: **INCLUDED**"
+            else
+              echo "⚠️ Native Firebase google-services.json: **MISSING** (add android-config/google-services.json or secret GOOGLE_SERVICES_JSON to activate native Google Sign-In)"
+            fi
+          } >> "$GITHUB_STEP_SUMMARY"
 
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
         with:
           name: mahkamat-alzilal-standalone-apk
-          path: mahkamat-alzilal-standalone.apk
+          path: |
+            mahkamat-alzilal-standalone.apk
+            apk-fingerprint.txt
           retention-days: 30
+
+      - name: Read app version metadata
+        id: ver
+        run: |
+          node -e "
+            const fs = require('fs');
+            const v = JSON.parse(fs.readFileSync('public/version.json', 'utf8'));
+            fs.appendFileSync(process.env.GITHUB_OUTPUT, 'version=' + (v.version || '2.0.0') + '\n');
+            fs.appendFileSync(process.env.GITHUB_OUTPUT, 'version_code=' + (v.versionCode || '1') + '\n');
+          "
+
+      - name: Publish APK to latest GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v${{ steps.ver.outputs.version }}-b${{ github.run_number }}
+          name: محكمة الظلال — الإصدار ${{ steps.ver.outputs.version }} (بناء ${{ github.run_number }})
+          body: |
+            أحدث نسخة APK مستقلة من اللعبة.
+            للتثبيت: حمّل ملف `mahkamat-alzilal-standalone.apk` ثم افتحه على هاتفك.
+          files: |
+            mahkamat-alzilal-standalone.apk
+            apk-fingerprint.txt
+          make_latest: true

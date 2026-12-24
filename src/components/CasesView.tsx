@@ -56,7 +56,7 @@ export const CasesView: React.FC<CasesViewProps> = ({
             إدارة وأرشيف القضايا
           </h1>
           <p className="text-sm text-[#CFC3B5] max-w-2xl">
-            ابدأ بالقضايا الأساسية المتدرّجة أو أنشئ عدداً غير محدود من القضايا الجديدة المتكيّفة تلقائياً مع مستواك الحالي ومخاطر سمعة القاضي.
+            اختر من القضايا المصمّمة يدوياً أو أنشئ عدداً غير محدود من القضايا المتنوعة (إلكترونية، تزوير، حريق، تسميم، اختلاس، مرور، غرفة مغلقة، وتلفيق) المتدرّجة حسب مستواك.
           </p>
         </div>
 
@@ -166,13 +166,13 @@ export const CasesView: React.FC<CasesViewProps> = ({
                     fallbackLabel={legalCase.title}
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-[#171412] via-[#171412]/35 to-transparent" />
-                  <div className="absolute bottom-3 right-4 left-4 flex items-center justify-between text-xs">
-                    <span className="font-mono text-[#E5CB94] tabular-nums">
+                  <div className="absolute bottom-3 right-4 left-4 flex items-center justify-between text-xs gap-2">
+                    <span className="font-mono text-[#E5CB94] tabular-nums shrink-0">
                       قضية {legalCase.caseNumber}
                     </span>
-                    <span className="text-[#EAE0D2]">
-                      {legalCase.isGenerated
-                        ? `قضية جديدة · ${legalCase.difficultyLabel}`
+                    <span className="text-[#EAE0D2] truncate">
+                      {legalCase.caseCategory
+                        ? `${legalCase.caseCategory} · ${legalCase.difficultyLabel}`
                         : legalCase.difficultyLabel}
                     </span>
                   </div>
@@ -181,12 +181,14 @@ export const CasesView: React.FC<CasesViewProps> = ({
                 {/* Card Body */}
                 <div className="flex flex-1 flex-col p-5 space-y-4">
                   <div>
-                    <div className="flex items-center gap-2 text-xs text-[#A89A8A] mb-1.5">
+                    <div className="flex flex-wrap items-center gap-2 text-xs text-[#A89A8A] mb-1.5">
                       <span>المستوى {legalCase.requiredLevel}</span>
                       <span aria-hidden="true">·</span>
                       <span className="tabular-nums">{legalCase.suspects.length} مشتبه</span>
                       <span aria-hidden="true">·</span>
                       <span className="tabular-nums">{legalCase.evidence.length} أدلة</span>
+                      <span aria-hidden="true">·</span>
+                      <span className="tabular-nums">{legalCase.solution.totalContradictions} تناقض</span>
                     </div>
                     <h2 className="font-display text-2xl font-bold text-[#F6F0E4]">
                       {legalCase.title}
