@@ -15,7 +15,8 @@ import {
 import { JudgeProfile, LegalCase } from '../types/game';
 import { COURT_IMAGES } from '../data/cases';
 import {
-  JUDICIAL_RANKS,
+  JUDICIAL_RANK_MILESTONES,
+  MAX_LEVEL,
   getLevelProgressPercent,
   getReputationTier,
 } from '../utils/reputation';
@@ -503,37 +504,41 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
       <div className="rounded-xl border border-[#C9A255]/20 bg-[#1D1916] p-6 space-y-4">
         <div>
           <h2 className="font-display text-2xl font-bold text-[#F6F0E4]">
-            سلّم الرتب وتدرّج الصعوبة
+            سلّم الرتب حتى المستوى {MAX_LEVEL}
           </h2>
           <p className="text-xs text-[#A89A8A] mt-0.5">
-            مع كل مستوى جديد ترتفع صعوبة القضايا وعدد المشتبه بهم وشدة خصم السمعة عند الخطأ
+            مستواك الحالي: {profile.level} من {MAX_LEVEL} · مع كل مستوى جديد ترتفع صعوبة القضايا ومكافآت الخبرة
           </p>
         </div>
 
         <div className="divide-y divide-[#C9A255]/15">
-          {JUDICIAL_RANKS.map((rank) => {
-            const reached = profile.level >= rank.level;
+          {JUDICIAL_RANK_MILESTONES.map((tier) => {
+            const reached = profile.level >= tier.minLevel;
+            const isCurrent =
+              profile.level >= tier.minLevel && profile.level <= tier.maxLevel;
             return (
               <div
-                key={rank.level}
+                key={tier.label}
                 className="py-3 flex flex-wrap items-center justify-between gap-3 text-sm"
               >
                 <div className="flex items-center gap-3">
                   <span
-                    className={`font-mono w-7 h-7 rounded-md flex items-center justify-center text-xs font-bold tabular-nums ${
-                      reached
+                    className={`font-mono min-w-12 px-2 h-7 rounded-md flex items-center justify-center text-xs font-bold tabular-nums ${
+                      isCurrent
+                        ? 'bg-[#E5CB94] text-[#0D0B0A]'
+                        : reached
                         ? 'bg-[#C9A255] text-[#14110F]'
                         : 'bg-[#2A231E] text-[#8E8173]'
                     }`}
                   >
-                    {rank.level}
+                    {tier.label}
                   </span>
                   <span className={reached ? 'text-[#F6F0E4] font-bold' : 'text-[#9E9183]'}>
-                    {rank.title}
+                    {tier.title}
                   </span>
                 </div>
                 <span className="font-mono text-xs text-[#B4A696] tabular-nums">
-                  {rank.minXp} XP فأكثر
+                  {tier.minXp.toLocaleString('en-US')} XP فأكثر
                 </span>
               </div>
             );

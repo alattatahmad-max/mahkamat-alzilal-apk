@@ -244,14 +244,14 @@ function getDifficultyProfile(level: number): DifficultyProfile {
       includeExtraEvidence: true,
     };
   }
-  const extraLevels = Math.min(8, level - 6);
+  const extraLevels = Math.max(0, Math.min(94, level - 6));
   return {
     difficultyScore: 5,
-    difficultyLabel: 'قاضي القضاة',
-    wrongfulConvictionPenalty: Math.min(56, 48 + extraLevels * 2),
-    wrongfulAcquittalPenalty: Math.min(44, 38 + extraLevels),
-    reputationGainOnCorrect: Math.min(12, 9 + Math.floor(extraLevels / 3)),
-    baseXpReward: 395 + extraLevels * 35,
+    difficultyLabel: level >= 100 ? 'أسطورة العدالة' : 'قاضي القضاة',
+    wrongfulConvictionPenalty: Math.min(64, 48 + Math.floor(extraLevels / 6)),
+    wrongfulAcquittalPenalty: Math.min(50, 38 + Math.floor(extraLevels / 8)),
+    reputationGainOnCorrect: Math.min(14, 9 + Math.floor(extraLevels / 18)),
+    baseXpReward: 395 + extraLevels * 22,
     suspectCount: 4,
     maxMistakes: 1,
     includeThirdContradiction: true,

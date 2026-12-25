@@ -72,7 +72,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
                 <div className="flex flex-wrap items-center gap-2 text-xs text-[#D8B56C]">
                   <span>{currentRank.title}</span>
                   <span aria-hidden="true">·</span>
-                  <span className="tabular-nums">المستوى {profile.level}</span>
+                  <span className="tabular-nums">المستوى {profile.level} / 100</span>
                 </div>
               </div>
 

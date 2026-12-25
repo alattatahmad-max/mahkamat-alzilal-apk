@@ -13,7 +13,8 @@ export type CaseDifficultyLabel =
   | 'متوسط'
   | 'متقدم'
   | 'خبير'
-  | 'قاضي القضاة';
+  | 'قاضي القضاة'
+  | 'أسطورة العدالة';
 
 export type EvidenceCategory =
   | 'تقرير جنائي'

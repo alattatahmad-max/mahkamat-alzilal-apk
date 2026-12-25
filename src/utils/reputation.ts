@@ -8,16 +8,90 @@ import {
 } from '../types/game';
 
 export const STARS_PER_CORRECT_CASE = 10;
+export const MAX_LEVEL = 100;
 
-export const JUDICIAL_RANKS: JudicialRankInfo[] = [
-  { level: 1, title: 'قاضٍ متدرّب', minXp: 0, nextLevelXp: 150 },
-  { level: 2, title: 'قاضي جزئيات', minXp: 150, nextLevelXp: 340 },
-  { level: 3, title: 'قاضي جنايات', minXp: 340, nextLevelXp: 590 },
-  { level: 4, title: 'مستشار تحقيق', minXp: 590, nextLevelXp: 900 },
-  { level: 5, title: 'رئيس دائرة', minXp: 900, nextLevelXp: 1280 },
-  { level: 6, title: 'قاضي القضاة', minXp: 1280, nextLevelXp: 1780 },
-  { level: 7, title: 'عميد العدالة', minXp: 1780, nextLevelXp: null },
+export interface RankTierDefinition {
+  minLevel: number;
+  maxLevel: number;
+  title: string;
+}
+
+const RANK_TIERS: RankTierDefinition[] = [
+  { minLevel: 1, maxLevel: 1, title: 'قاضٍ متدرّب' },
+  { minLevel: 2, maxLevel: 2, title: 'قاضي جزئيات' },
+  { minLevel: 3, maxLevel: 3, title: 'قاضي جنايات' },
+  { minLevel: 4, maxLevel: 4, title: 'مستشار تحقيق' },
+  { minLevel: 5, maxLevel: 5, title: 'رئيس دائرة' },
+  { minLevel: 6, maxLevel: 6, title: 'قاضي القضاة' },
+  { minLevel: 7, maxLevel: 10, title: 'عميد العدالة' },
+  { minLevel: 11, maxLevel: 20, title: 'مستشار المحكمة العليا' },
+  { minLevel: 21, maxLevel: 30, title: 'رئيس هيئة الجنايات' },
+  { minLevel: 31, maxLevel: 40, title: 'حارس الميزان' },
+  { minLevel: 41, maxLevel: 50, title: 'فقيه البراهين' },
+  { minLevel: 51, maxLevel: 60, title: 'رئيس مجلس القضاء' },
+  { minLevel: 61, maxLevel: 70, title: 'سيد المنصة' },
+  { minLevel: 71, maxLevel: 80, title: 'كبير المستشارين' },
+  { minLevel: 81, maxLevel: 90, title: 'حكيم العدالة' },
+  { minLevel: 91, maxLevel: 99, title: 'رمز القضاء الأعلى' },
+  { minLevel: 100, maxLevel: 100, title: 'أسطورة العدالة المطلقة' },
 ];
+
+const BASE_MIN_XP = [0, 150, 340, 590, 900, 1280, 1780];
+
+function getRankTitleForLevel(level: number): string {
+  const tier = RANK_TIERS.find((t) => level >= t.minLevel && level <= t.maxLevel);
+  return tier ? tier.title : RANK_TIERS[RANK_TIERS.length - 1].title;
+}
+
+function buildJudicialRanks(): JudicialRankInfo[] {
+  const ranks: JudicialRankInfo[] = [];
+  let currentXp = 0;
+
+  for (let level = 1; level <= MAX_LEVEL; level++) {
+    if (level <= BASE_MIN_XP.length) {
+      currentXp = BASE_MIN_XP[level - 1];
+    } else {
+      // Smoothly escalating step so level 100 sits safely under Firestore's 10,000,000 XP cap
+      currentXp += 500 + (level - 7) * 28;
+    }
+
+    let nextLevelXp: number | null = null;
+    if (level < MAX_LEVEL) {
+      if (level < BASE_MIN_XP.length) {
+        nextLevelXp = BASE_MIN_XP[level];
+      } else {
+        nextLevelXp = currentXp + 500 + (level + 1 - 7) * 28;
+      }
+    }
+
+    ranks.push({
+      level,
+      title: getRankTitleForLevel(level),
+      minXp: currentXp,
+      nextLevelXp,
+    });
+  }
+
+  return ranks;
+}
+
+export const JUDICIAL_RANKS: JudicialRankInfo[] = buildJudicialRanks();
+
+export interface JudicialRankMilestone {
+  minLevel: number;
+  maxLevel: number;
+  label: string;
+  title: string;
+  minXp: number;
+}
+
+export const JUDICIAL_RANK_MILESTONES: JudicialRankMilestone[] = RANK_TIERS.map((tier) => ({
+  minLevel: tier.minLevel,
+  maxLevel: tier.maxLevel,
+  label: tier.minLevel === tier.maxLevel ? `${tier.minLevel}` : `${tier.minLevel}–${tier.maxLevel}`,
+  title: tier.title,
+  minXp: JUDICIAL_RANKS[tier.minLevel - 1]?.minXp ?? 0,
+}));
 
 export function getRankForXp(xp: number): JudicialRankInfo {
   let current = JUDICIAL_RANKS[0];
