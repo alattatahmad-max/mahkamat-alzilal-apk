@@ -50,14 +50,14 @@ export const TopBar: React.FC<TopBarProps> = ({
   const shortGoogleName = authUser?.displayName?.trim().split(/\s+/)[0]?.slice(0, 14) || 'حسابي';
 
   return (
-    <header className="sticky top-0 z-40 border-b border-[#C9A255]/20 bg-[#0D0B0A]/95 backdrop-blur-md">
+    <header className="sticky top-0 z-40 border-b border-[#38BDF8]/20 bg-[#0D1D35]/95 backdrop-blur-md">
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-8 px-4 sm:px-6 lg:px-8">
         {/* Zone 1: Emblem-only mark (no game title text) */}
         <button
           type="button"
           onClick={() => onNavigate('HOME')}
           aria-label="العودة إلى ساحة المحكمة"
-          className="flex items-center justify-center rounded-full border border-[#C9A255]/45 p-0.5 hover:border-[#E5CB94] transition-colors shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C9A255]"
+          className="flex items-center justify-center rounded-full border border-[#38BDF8]/45 p-0.5 hover:border-[#C084FC] transition-colors shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#38BDF8]"
         >
           <SafeImage
             src={COURT_IMAGES.emblem}
@@ -78,15 +78,15 @@ export const TopBar: React.FC<TopBarProps> = ({
                 key={item.view}
                 type="button"
                 onClick={() => onNavigate(item.view)}
-                className={`relative py-1 whitespace-nowrap shrink-0 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C9A255] rounded ${
+                className={`relative py-1 whitespace-nowrap shrink-0 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#38BDF8] rounded ${
                   active
-                    ? 'text-[#E5CB94]'
-                    : 'text-[#C8BCAE] hover:text-[#F4EFE6]'
+                    ? 'text-[#C084FC]'
+                    : 'text-[#BCC7EC] hover:text-[#EDF2FF]'
                 }`}
               >
                 {item.label}
                 {active && (
-                  <span className="absolute right-0 left-0 -bottom-[21px] h-[2px] bg-[#C9A255]" />
+                  <span className="absolute right-0 left-0 -bottom-[21px] h-[2px] bg-[#38BDF8]" />
                 )}
               </button>
             );
@@ -99,16 +99,16 @@ export const TopBar: React.FC<TopBarProps> = ({
             type="button"
             onClick={() => onNavigate('PROFILE')}
             aria-label={`مجموع النجوم: ${profile.stars}`}
-            className="inline-flex items-center gap-1.5 rounded-md border border-[#C9A255]/35 bg-[#1D1916] px-2.5 py-1.5 text-xs font-mono font-semibold text-[#E5CB94] hover:border-[#E5CB94] transition-colors cursor-pointer tabular-nums"
+            className="inline-flex items-center gap-1.5 rounded-md border border-[#38BDF8]/35 bg-[#1E335F] px-2.5 py-1.5 text-xs font-mono font-semibold text-[#C084FC] hover:border-[#C084FC] transition-colors cursor-pointer tabular-nums"
           >
-            <Star className="h-3.5 w-3.5 fill-[#C9A255] text-[#C9A255]" />
+            <Star className="h-3.5 w-3.5 fill-[#38BDF8] text-[#38BDF8]" />
             <span>{profile.stars}</span>
           </button>
           {profile.isSuspended ? (
             <button
               type="button"
               onClick={onOpenAccountInfo}
-              className="rounded-md bg-[#C9A255] px-4 py-2 text-xs font-bold text-[#14110F] hover:bg-[#D8B56C] transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F4EFE6] focus-visible:ring-offset-2 focus-visible:ring-offset-[#14110F] tabular-nums"
+              className="rounded-md bg-[#38BDF8] px-4 py-2 text-xs font-bold text-[#13294B] hover:bg-[#7DD3FC] transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#EDF2FF] focus-visible:ring-offset-2 focus-visible:ring-offset-[#13294B] tabular-nums"
             >
               استئناف الصلاحية
             </button>
@@ -137,7 +137,7 @@ export const TopBar: React.FC<TopBarProps> = ({
             <button
               type="button"
               onClick={onOpenAccountInfo}
-              className="rounded-md bg-[#C9A255] px-4 py-2 text-xs font-bold text-[#14110F] hover:bg-[#D8B56C] transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F4EFE6] focus-visible:ring-offset-2 focus-visible:ring-offset-[#14110F] tabular-nums"
+              className="rounded-md bg-[#38BDF8] px-4 py-2 text-xs font-bold text-[#13294B] hover:bg-[#7DD3FC] transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#EDF2FF] focus-visible:ring-offset-2 focus-visible:ring-offset-[#13294B] tabular-nums"
             >
               ربط Google
             </button>
@@ -146,7 +146,7 @@ export const TopBar: React.FC<TopBarProps> = ({
       </div>
 
       {/* Compact mobile single-row nav */}
-      <div className="flex md:hidden items-center justify-around border-t border-[#C9A255]/10 px-2 py-2 text-xs">
+      <div className="flex md:hidden items-center justify-around border-t border-[#38BDF8]/10 px-2 py-2 text-xs">
         {navItems.map((item) => {
           const active = isNavActive(item.view);
           return (
@@ -156,8 +156,8 @@ export const TopBar: React.FC<TopBarProps> = ({
               onClick={() => onNavigate(item.view)}
               className={`px-3 py-1.5 rounded whitespace-nowrap shrink-0 transition-colors ${
                 active
-                  ? 'text-[#E5CB94] font-bold bg-[#241F1B]'
-                  : 'text-[#C8BCAE]'
+                  ? 'text-[#C084FC] font-bold bg-[#2c2e6b]'
+                  : 'text-[#BCC7EC]'
               }`}
             >
               {item.label}

@@ -1,15 +1,15 @@
 {
-  "version": "2.2.0",
-  "versionCode": 7,
+  "version": "2.3.0",
+  "versionCode": 8,
   "forceUpdate": false,
   "releaseDate": "2026-12-26",
   "notes": [
-    "إضافة أيقونة رسمية جديدة للتطبيق بميزان العدالة ومطرقة القضاء الذهبية.",
-    "إصلاح فحص التحديثات التلقائي داخل تطبيق الأندرويد ليعمل بدون قيود CORS وعند العودة للتطبيق.",
-    "تضمين سلّم المستويات حتى المستوى 100 وتنوع أنماط القضايا."
+    "تصميم داخلي جديد بالكامل بدرجات الأزرق السماوي والبنفسجي الهادئ لراحة أكبر أثناء اللعب.",
+    "تناسق الألوان الجديدة في القضايا والتحقيق والمحكمة ونافذة التحديث وصفحة الخصوصية.",
+    "تتضمن جميع تحسينات الإصدار السابق: الأيقونة الرسمية الجديدة والـ 100 مستوى وإصلاح التحديث التلقائي."
   ],
   "downloadUrl": "https://github.com/alattatahmad-max/mahkamat-alzilal-apk/releases/latest/download/mahkamat-alzilal-standalone.apk",
   "fallbackPageUrl": "https://github.com/alattatahmad-max/mahkamat-alzilal-apk/releases/latest",
   "actionsUrl": "https://github.com/alattatahmad-max/mahkamat-alzilal-apk/actions",
-  "updatePageUrl": "https://mahkamat-alzilal-game.ai.studio/update.html"
+  "updatePageUrl": "https://mahkamat-alzilal-game.ai.studio/?update=1"
 }

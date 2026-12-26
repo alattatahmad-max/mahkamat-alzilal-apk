@@ -117,9 +117,9 @@ jobs:
           printf '%s\n' \
             '<?xml version="1.0" encoding="utf-8"?>' \
             '<resources>' \
-            '    <color name="colorPrimary">#0D0B0A</color>' \
-            '    <color name="colorPrimaryDark">#0D0B0A</color>' \
-            '    <color name="colorAccent">#C9A255</color>' \
+            '    <color name="colorPrimary">#0D1D35</color>' \
+            '    <color name="colorPrimaryDark">#0D1D35</color>' \
+            '    <color name="colorAccent">#38BDF8</color>' \
             '</resources>' > android/app/src/main/res/values/colors.xml
 
       - name: Accept Android SDK licenses

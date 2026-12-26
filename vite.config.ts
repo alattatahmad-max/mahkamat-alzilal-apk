@@ -27,8 +27,8 @@ export default defineConfig(({command}) => {
           short_name: 'محكمة الظلال',
           description:
             'لعبة تحقيق وحل قضايا ومحكمة تفاعلية بالأدلة والشهود مع نظام سمعة القاضي وقضايا غير محدودة.',
-          theme_color: '#0D0B0A',
-          background_color: '#0D0B0A',
+          theme_color: '#0D1D35',
+          background_color: '#0D1D35',
           display: 'fullscreen',
           display_override: ['fullscreen', 'standalone'],
           orientation: 'portrait',

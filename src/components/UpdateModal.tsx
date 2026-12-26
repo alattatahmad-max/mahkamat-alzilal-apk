@@ -19,20 +19,20 @@ export const UpdateModal: React.FC<UpdateModalProps> = ({
       aria-modal="true"
       aria-labelledby="update-modal-title"
     >
-      <div className="w-full max-w-md rounded-2xl border border-[#C9A255]/45 bg-[#171412] p-6 shadow-2xl space-y-5">
+      <div className="w-full max-w-md rounded-2xl border border-[#38BDF8]/45 bg-[#172c52] p-6 shadow-2xl space-y-5">
         <div className="flex items-start justify-between gap-3">
           <div className="flex items-center gap-3">
-            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-[#C9A255]/35 bg-[#241E17] text-[#E5CB94]">
+            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-[#38BDF8]/35 bg-[#2c2e6b] text-[#C084FC]">
               <RefreshCw className="h-5 w-5" />
             </div>
             <div>
               <h2
                 id="update-modal-title"
-                className="font-display text-2xl font-bold text-[#F6F0E4]"
+                className="font-display text-2xl font-bold text-[#F0F4FF]"
               >
                 عليك تحديث اللعبة
               </h2>
-              <p className="text-xs text-[#C9A255] tabular-nums mt-0.5">
+              <p className="text-xs text-[#38BDF8] tabular-nums mt-0.5">
                 الإصدار الحالي {APP_VERSION} · الإصدار الجديد {updateInfo.version}
               </p>
             </div>
@@ -43,21 +43,21 @@ export const UpdateModal: React.FC<UpdateModalProps> = ({
               type="button"
               onClick={onDismiss}
               aria-label="إغلاق النافذة"
-              className="rounded-lg p-1.5 text-[#A89A8A] hover:bg-[#241F1B] hover:text-[#F6F0E4] transition-colors cursor-pointer"
+              className="rounded-lg p-1.5 text-[#A8BFE5] hover:bg-[#2c2e6b] hover:text-[#F0F4FF] transition-colors cursor-pointer"
             >
               <X className="h-4 w-4" />
             </button>
           )}
         </div>
 
-        <p className="text-sm leading-relaxed text-[#CFC3B5]">
-          يتوفر إصدار أحدث يتضمن تحسينات وقضايا جديدة. اضغط على زر «تحديث» للانتقال إلى صفحة التحديث الرسمية وتنزيل النسخة الأحدث.
+        <p className="text-sm leading-relaxed text-[#C2CCEE]">
+          يتوفر إصدار أحدث بصيغة APK يتضمن التحسينات الجديدة. اضغط على زر «تنزيل التحديث (APK)» لفتح صفحة التثبيت مباشرةً.
         </p>
 
         {updateInfo.notes.length > 0 && (
-          <div className="rounded-xl border border-[#C9A255]/20 bg-[#1D1916] p-4 space-y-2">
-            <p className="text-xs font-bold text-[#E5CB94]">ما الجديد في هذا الإصدار:</p>
-            <ul className="space-y-1.5 text-xs leading-relaxed text-[#D8CCC0] list-disc pr-4">
+          <div className="rounded-xl border border-[#38BDF8]/20 bg-[#1E335F] p-4 space-y-2">
+            <p className="text-xs font-bold text-[#C084FC]">ما الجديد في هذا الإصدار:</p>
+            <ul className="space-y-1.5 text-xs leading-relaxed text-[#C9D2F0] list-disc pr-4">
               {updateInfo.notes.map((note, idx) => (
                 <li key={idx}>{note}</li>
               ))}
@@ -70,7 +70,7 @@ export const UpdateModal: React.FC<UpdateModalProps> = ({
             <button
               type="button"
               onClick={onDismiss}
-              className="rounded-lg border border-[#C9A255]/25 px-4 py-2.5 text-xs font-bold text-[#CFC3B5] hover:bg-[#241F1B] transition-colors cursor-pointer"
+              className="rounded-lg border border-[#38BDF8]/25 px-4 py-2.5 text-xs font-bold text-[#C2CCEE] hover:bg-[#2c2e6b] transition-colors cursor-pointer"
             >
               لاحقاً
             </button>
@@ -80,10 +80,10 @@ export const UpdateModal: React.FC<UpdateModalProps> = ({
             href={updateInfo.updatePageUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center justify-center gap-2 rounded-lg bg-[#C9A255] px-6 py-2.5 text-sm font-bold text-[#0D0B0A] hover:bg-[#D8B56C] transition-colors"
+            className="inline-flex items-center justify-center gap-2 rounded-lg bg-[#38BDF8] px-6 py-2.5 text-sm font-bold text-[#0D1D35] hover:bg-[#7DD3FC] transition-colors"
           >
             <Download className="h-4 w-4" />
-            <span>تحديث</span>
+            <span>تنزيل التحديث (APK)</span>
           </a>
         </div>
       </div>

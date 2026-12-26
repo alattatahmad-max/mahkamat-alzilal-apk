@@ -31,20 +31,20 @@ export class ErrorBoundary extends React.Component<
       return (
         <div
           dir="rtl"
-          className="min-h-screen bg-[#0D0B0A] text-[#F6F0E4] flex items-center justify-center p-6"
+          className="min-h-screen bg-[#0D1D35] text-[#F0F4FF] flex items-center justify-center p-6"
         >
-          <div className="max-w-md w-full rounded-xl border border-[#C43F40]/45 bg-[#171412] p-7 space-y-4 text-center">
+          <div className="max-w-md w-full rounded-xl border border-[#C43F40]/45 bg-[#172c52] p-7 space-y-4 text-center">
             <AlertTriangle className="h-10 w-10 text-[#EC7B7C] mx-auto" />
             <h1 className="font-display text-2xl font-bold">
               تعذّر إكمال العملية
             </h1>
-            <p className="text-sm text-[#CFC3B5] leading-relaxed">
+            <p className="text-sm text-[#C2CCEE] leading-relaxed">
               حدث عطل مؤقت في الاتصال أو حفظ البيانات. يمكنك إعادة تحميل الصفحة للمتابعة بأمان.
             </p>
             <button
               type="button"
               onClick={() => window.location.reload()}
-              className="inline-flex items-center gap-2 rounded-lg bg-[#C9A255] px-5 py-2.5 text-sm font-bold text-[#0D0B0A] hover:bg-[#D8B56C] cursor-pointer"
+              className="inline-flex items-center gap-2 rounded-lg bg-[#38BDF8] px-5 py-2.5 text-sm font-bold text-[#0D1D35] hover:bg-[#7DD3FC] cursor-pointer"
             >
               <RotateCcw className="h-4 w-4" />
               <span>إعادة تحميل اللعبة</span>

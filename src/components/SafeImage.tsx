@@ -19,13 +19,13 @@ export const SafeImage: React.FC<SafeImageProps> = ({
   if (!src || failed) {
     return (
       <div
-        className={`flex flex-col items-center justify-center bg-gradient-to-br from-[#2A221C] via-[#1E1915] to-[#14110F] text-[#C9A255]/70 ${className}`}
+        className={`flex flex-col items-center justify-center bg-gradient-to-br from-[#37327C] via-[#203563] to-[#13294B] text-[#38BDF8]/70 ${className}`}
         role="img"
         aria-label={alt}
       >
         <Scale className="h-10 w-10 mb-2 opacity-60" strokeWidth={1.5} />
         {fallbackLabel && (
-          <span className="text-xs text-[#D8C9AE]/70 px-4 text-center">{fallbackLabel}</span>
+          <span className="text-xs text-[#CE9FFD]/70 px-4 text-center">{fallbackLabel}</span>
         )}
       </div>
     );

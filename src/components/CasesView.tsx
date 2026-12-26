@@ -41,9 +41,9 @@ export const CasesView: React.FC<CasesViewProps> = ({
   return (
     <div className="animate-chamber mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 py-8 pb-16 space-y-8">
       {/* Header Row & Interactive Filter Control */}
-      <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 border-b border-[#C9A255]/15 pb-6">
+      <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 border-b border-[#38BDF8]/15 pb-6">
         <div className="space-y-2">
-          <div className="flex flex-wrap items-center gap-2 text-xs text-[#D8B56C]">
+          <div className="flex flex-wrap items-center gap-2 text-xs text-[#7DD3FC]">
             <span>المستوى الحالي: {profile.level}</span>
             <span aria-hidden="true">·</span>
             <span>{profile.rankTitle}</span>
@@ -52,10 +52,10 @@ export const CasesView: React.FC<CasesViewProps> = ({
             <span aria-hidden="true">·</span>
             <span>عدد القضايا: غير محدود</span>
           </div>
-          <h1 className="font-display text-3xl sm:text-4xl font-bold text-[#F6F0E4]">
+          <h1 className="font-display text-3xl sm:text-4xl font-bold text-[#F0F4FF]">
             إدارة وأرشيف القضايا
           </h1>
-          <p className="text-sm text-[#CFC3B5] max-w-2xl">
+          <p className="text-sm text-[#C2CCEE] max-w-2xl">
             اختر من القضايا المصمّمة يدوياً أو أنشئ عدداً غير محدود من القضايا المتنوعة (إلكترونية، تزوير، حريق، تسميم، اختلاس، مرور، غرفة مغلقة، وتلفيق) المتدرّجة حسب مستواك.
           </p>
         </div>
@@ -65,13 +65,13 @@ export const CasesView: React.FC<CasesViewProps> = ({
             type="button"
             disabled={profile.isSuspended}
             onClick={onGenerateNewCase}
-            className="inline-flex items-center gap-2 rounded-lg bg-[#C9A255] px-4 py-2 text-xs sm:text-sm font-bold text-[#0D0B0A] hover:bg-[#D8B56C] disabled:opacity-40 disabled:cursor-not-allowed transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+            className="inline-flex items-center gap-2 rounded-lg bg-[#38BDF8] px-4 py-2 text-xs sm:text-sm font-bold text-[#0D1D35] hover:bg-[#7DD3FC] disabled:opacity-40 disabled:cursor-not-allowed transition-colors whitespace-nowrap shrink-0 cursor-pointer"
           >
             <Plus className="h-4 w-4" />
             <span>قضية جديدة (مستوى {profile.level})</span>
           </button>
 
-          <div className="flex items-center gap-1 rounded-lg bg-[#171412] border border-[#C9A255]/20 p-1">
+          <div className="flex items-center gap-1 rounded-lg bg-[#172c52] border border-[#38BDF8]/20 p-1">
             {(
               [
                 { id: 'all', label: 'الكل' },
@@ -86,8 +86,8 @@ export const CasesView: React.FC<CasesViewProps> = ({
                 onClick={() => setFilter(tab.id)}
                 className={`px-3 py-1.5 text-xs font-medium rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                   filter === tab.id
-                    ? 'bg-[#2B241D] text-[#E5CB94] font-bold'
-                    : 'text-[#CFC3B5] hover:text-[#F6F0E4]'
+                    ? 'bg-[#3A3380] text-[#C084FC] font-bold'
+                    : 'text-[#C2CCEE] hover:text-[#F0F4FF]'
                 }`}
               >
                 {tab.label}
@@ -114,7 +114,7 @@ export const CasesView: React.FC<CasesViewProps> = ({
           <button
             type="button"
             onClick={onAppeal}
-            className="rounded-lg bg-[#9E2A2B] px-5 py-2.5 text-sm font-bold text-[#F6F0E4] hover:bg-[#B33536] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+            className="rounded-lg bg-[#9E2A2B] px-5 py-2.5 text-sm font-bold text-[#F0F4FF] hover:bg-[#B33536] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
           >
             تقديم طلب الاستئناف
           </button>
@@ -123,8 +123,8 @@ export const CasesView: React.FC<CasesViewProps> = ({
 
       {/* Case Grid */}
       {filteredCases.length === 0 ? (
-        <div className="rounded-xl border border-[#C9A255]/15 bg-[#171412] p-12 text-center space-y-4">
-          <p className="text-[#CFC3B5] text-sm">
+        <div className="rounded-xl border border-[#38BDF8]/15 bg-[#172c52] p-12 text-center space-y-4">
+          <p className="text-[#C2CCEE] text-sm">
             {filter === 'generated'
               ? 'لم تنشئ أي قضية إضافية بعد. يمكنك توليد عدد غير محدود من القضايا الجديدة المتدرّجة حسب مستواك!'
               : 'لا توجد قضايا مطابقة للتصفية الحالية.'}
@@ -133,7 +133,7 @@ export const CasesView: React.FC<CasesViewProps> = ({
             <button
               type="button"
               onClick={onGenerateNewCase}
-              className="inline-flex items-center gap-2 rounded-lg bg-[#C9A255] px-5 py-2.5 text-sm font-bold text-[#0D0B0A] hover:bg-[#D8B56C] cursor-pointer"
+              className="inline-flex items-center gap-2 rounded-lg bg-[#38BDF8] px-5 py-2.5 text-sm font-bold text-[#0D1D35] hover:bg-[#7DD3FC] cursor-pointer"
             >
               <Plus className="h-4 w-4" />
               <span>إنشاء أول قضية جديدة</span>
@@ -153,8 +153,8 @@ export const CasesView: React.FC<CasesViewProps> = ({
                 key={legalCase.id}
                 className={`flex flex-col rounded-xl overflow-hidden border transition-colors ${
                   canOpen
-                    ? 'border-[#C9A255]/25 bg-[#171412] hover:border-[#C9A255]/60'
-                    : 'border-[#C9A255]/10 bg-[#13100E] opacity-85'
+                    ? 'border-[#38BDF8]/25 bg-[#172c52] hover:border-[#38BDF8]/60'
+                    : 'border-[#38BDF8]/10 bg-[#112747] opacity-85'
                 }`}
               >
                 {/* Cover Media */}
@@ -165,12 +165,12 @@ export const CasesView: React.FC<CasesViewProps> = ({
                     className={`h-full w-full object-cover ${!isUnlocked ? 'grayscale brightness-50' : 'brightness-75'}`}
                     fallbackLabel={legalCase.title}
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#171412] via-[#171412]/35 to-transparent" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#172c52] via-[#172c52]/35 to-transparent" />
                   <div className="absolute bottom-3 right-4 left-4 flex items-center justify-between text-xs gap-2">
-                    <span className="font-mono text-[#E5CB94] tabular-nums shrink-0">
+                    <span className="font-mono text-[#C084FC] tabular-nums shrink-0">
                       قضية {legalCase.caseNumber}
                     </span>
-                    <span className="text-[#EAE0D2] truncate">
+                    <span className="text-[#DEE6FF] truncate">
                       {legalCase.caseCategory
                         ? `${legalCase.caseCategory} · ${legalCase.difficultyLabel}`
                         : legalCase.difficultyLabel}
@@ -181,7 +181,7 @@ export const CasesView: React.FC<CasesViewProps> = ({
                 {/* Card Body */}
                 <div className="flex flex-1 flex-col p-5 space-y-4">
                   <div>
-                    <div className="flex flex-wrap items-center gap-2 text-xs text-[#A89A8A] mb-1.5">
+                    <div className="flex flex-wrap items-center gap-2 text-xs text-[#A8BFE5] mb-1.5">
                       <span>المستوى {legalCase.requiredLevel}</span>
                       <span aria-hidden="true">·</span>
                       <span className="tabular-nums">{legalCase.suspects.length} مشتبه</span>
@@ -190,26 +190,26 @@ export const CasesView: React.FC<CasesViewProps> = ({
                       <span aria-hidden="true">·</span>
                       <span className="tabular-nums">{legalCase.solution.totalContradictions} تناقض</span>
                     </div>
-                    <h2 className="font-display text-2xl font-bold text-[#F6F0E4]">
+                    <h2 className="font-display text-2xl font-bold text-[#F0F4FF]">
                       {legalCase.title}
                     </h2>
-                    <p className="text-sm text-[#CFC3B5] leading-relaxed mt-1.5">
+                    <p className="text-sm text-[#C2CCEE] leading-relaxed mt-1.5">
                       {legalCase.subtitle}
                     </p>
                   </div>
 
                   {/* Difficulty Bars & Reputation Stake */}
-                  <div className="space-y-2 border-t border-[#C9A255]/15 pt-3 mt-auto text-xs">
+                  <div className="space-y-2 border-t border-[#38BDF8]/15 pt-3 mt-auto text-xs">
                     <div className="flex items-center justify-between">
-                      <span className="text-[#A89A8A]">درجة التعقيد</span>
+                      <span className="text-[#A8BFE5]">درجة التعقيد</span>
                       <div className="flex items-center gap-1" aria-label={`صعوبة ${legalCase.difficultyScore} من 5`}>
                         {[1, 2, 3, 4, 5].map((n) => (
                           <span
                             key={n}
                             className={`h-1.5 w-4 rounded-sm ${
                               n <= legalCase.difficultyScore
-                                ? 'bg-[#C9A255]'
-                                : 'bg-[#2B241E]'
+                                ? 'bg-[#38BDF8]'
+                                : 'bg-[#3A3380]'
                             }`}
                           />
                         ))}
@@ -217,7 +217,7 @@ export const CasesView: React.FC<CasesViewProps> = ({
                     </div>
 
                     <div className="flex items-center justify-between">
-                      <span className="text-[#A89A8A]">مخاطرة الحكم الخاطئ</span>
+                      <span className="text-[#A8BFE5]">مخاطرة الحكم الخاطئ</span>
                       <span className="inline-flex items-center gap-1 font-mono text-[#EC7B7C] tabular-nums">
                         <AlertTriangle className="h-3.5 w-3.5" />
                         -{legalCase.wrongfulConvictionPenalty} سمعة
@@ -225,7 +225,7 @@ export const CasesView: React.FC<CasesViewProps> = ({
                     </div>
 
                     <div className="flex items-center justify-between">
-                      <span className="text-[#A89A8A]">مكافأة العدل</span>
+                      <span className="text-[#A8BFE5]">مكافأة العدل</span>
                       <span className="font-mono text-[#67D4AC] tabular-nums">
                         +{legalCase.reputationGainOnCorrect} سمعة · +{legalCase.baseXpReward} XP
                       </span>
@@ -235,7 +235,7 @@ export const CasesView: React.FC<CasesViewProps> = ({
                   {/* Action Footer */}
                   <div className="pt-2">
                     {!isUnlocked ? (
-                      <div className="flex items-center justify-center gap-2 rounded-lg border border-[#C9A255]/15 bg-[#0F0C0A]/70 px-4 py-2.5 text-xs text-[#A89A8A]">
+                      <div className="flex items-center justify-center gap-2 rounded-lg border border-[#38BDF8]/15 bg-[#0F213D]/70 px-4 py-2.5 text-xs text-[#A8BFE5]">
                         <Lock className="h-3.5 w-3.5" />
                         <span>تُفتح عند المستوى {legalCase.requiredLevel}</span>
                       </div>
@@ -244,7 +244,7 @@ export const CasesView: React.FC<CasesViewProps> = ({
                         type="button"
                         disabled={profile.isSuspended}
                         onClick={() => onSelectCase(legalCase.id)}
-                        className="w-full inline-flex items-center justify-center gap-2 rounded-lg bg-[#C9A255] px-4 py-2.5 text-sm font-bold text-[#0D0B0A] hover:bg-[#D8B56C] disabled:opacity-40 disabled:cursor-not-allowed transition-colors cursor-pointer"
+                        className="w-full inline-flex items-center justify-center gap-2 rounded-lg bg-[#38BDF8] px-4 py-2.5 text-sm font-bold text-[#0D1D35] hover:bg-[#7DD3FC] disabled:opacity-40 disabled:cursor-not-allowed transition-colors cursor-pointer"
                       >
                         {isMastered ? (
                           <>

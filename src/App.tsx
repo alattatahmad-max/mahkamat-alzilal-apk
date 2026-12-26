@@ -40,6 +40,7 @@ import { VerdictReportView } from './components/VerdictReportView';
 import { ArchiveView, ProfileView } from './components/ArchiveAndProfileView';
 import { OfflineIndicator } from './components/OfflineIndicator';
 import { UpdateModal } from './components/UpdateModal';
+import { UpdateDownloadPage } from './components/UpdateDownloadPage';
 import { AppVersionInfo, checkForAppUpdate } from './services/updateChecker';
 import { auth, signInWithGoogle, signOutUser } from './firebase';
 import {
@@ -89,7 +90,22 @@ function mapAuthErrorToArabic(error: unknown): string {
   return 'تعذّر إتمام المزامنة أو تسجيل الدخول بحساب Google حالياً. حاول مجدداً.';
 }
 
+function isApkDownloadRoute(): boolean {
+  if (typeof window === 'undefined') return false;
+  const path = window.location.pathname.replace(/\/+$/, '');
+  if (path === '/update' || path === '/update.html') return true;
+  const params = new URLSearchParams(window.location.search);
+  return params.has('update');
+}
+
 export default function App() {
+  if (isApkDownloadRoute()) {
+    return <UpdateDownloadPage />;
+  }
+  return <GameApp />;
+}
+
+function GameApp() {
   const [profile, setProfile] = useState<JudgeProfile>(() => loadJudgeProfile());
   const [generatedCases, setGeneratedCases] = useState<LegalCase[]>(() =>
     loadGeneratedCases(),
@@ -486,7 +502,7 @@ export default function App() {
     : null;
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#0D0B0A] text-[#EFE8DC]">
+    <div className="min-h-screen flex flex-col bg-transparent text-[#E8EEFF]">
       <TopBar
         currentView={currentView}
         onNavigate={handleNavigate}
@@ -592,17 +608,17 @@ export default function App() {
         )}
       </main>
 
-      <footer className="border-t border-[#C9A255]/15 py-6 text-center text-xs text-[#8E8173]">
+      <footer className="border-t border-[#38BDF8]/15 py-6 text-center text-xs text-[#8FA8D4]">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-center gap-x-3 gap-y-1 px-4">
           <span>
             {authUser
               ? 'قضايا متجددة بلا حدود · تقدّمك ونجومك محفوظة ومتزامنة مع حساب Google.'
               : 'قضايا متجددة بلا حدود · تُحفظ بيانات التقدّم والنجوم تلقائياً محلياً، مع مزامنة سحابية اختيارية عبر Google.'}
           </span>
-          <span aria-hidden="true" className="text-[#C9A255]/40">·</span>
+          <span aria-hidden="true" className="text-[#38BDF8]/40">·</span>
           <a
             href="/privacy.html"
-            className="text-[#CFC3B5] underline decoration-[#C9A255]/40 underline-offset-4 transition-colors hover:text-[#E5CB94]"
+            className="text-[#C2CCEE] underline decoration-[#38BDF8]/40 underline-offset-4 transition-colors hover:text-[#C084FC]"
           >
             سياسة الخصوصية
           </a>
@@ -619,13 +635,13 @@ export default function App() {
           aria-modal="true"
           aria-labelledby="google-account-modal-title"
         >
-          <div className="w-full max-w-md rounded-xl border border-[#C9A255]/40 bg-[#171412] p-6 space-y-5">
-            <div className="flex items-start justify-between gap-3 border-b border-[#C9A255]/15 pb-4">
+          <div className="w-full max-w-md rounded-xl border border-[#38BDF8]/40 bg-[#172c52] p-6 space-y-5">
+            <div className="flex items-start justify-between gap-3 border-b border-[#38BDF8]/15 pb-4">
               <div className="flex items-center gap-2.5">
-                <ShieldCheck className="h-5 w-5 text-[#E5CB94]" />
+                <ShieldCheck className="h-5 w-5 text-[#C084FC]" />
                 <h2
                   id="google-account-modal-title"
-                  className="font-display text-2xl font-bold text-[#F6F0E4]"
+                  className="font-display text-2xl font-bold text-[#F0F4FF]"
                 >
                   {authUser ? 'حساب Google المرتبط' : 'ربط حساب Google'}
                 </h2>
@@ -634,7 +650,7 @@ export default function App() {
                 type="button"
                 onClick={() => setShowAccountModal(false)}
                 aria-label="إغلاق النافذة"
-                className="text-[#B4A696] hover:text-[#F6F0E4] p-1 cursor-pointer"
+                className="text-[#A4B1DC] hover:text-[#F0F4FF] p-1 cursor-pointer"
               >
                 <X className="h-5 w-5" />
               </button>
@@ -656,7 +672,7 @@ export default function App() {
                     </div>
                   )}
                   <div className="min-w-0 flex-1">
-                    <p className="text-sm font-bold text-[#F6F0E4] truncate">
+                    <p className="text-sm font-bold text-[#F0F4FF] truncate">
                       {authUser.displayName || 'القاضي'}
                     </p>
                     {authUser.email && (
@@ -667,15 +683,15 @@ export default function App() {
                   </div>
                 </div>
 
-                <div className="flex items-center justify-between rounded-lg border border-[#C9A255]/20 bg-[#1D1916] px-4 py-3 text-xs">
-                  <span className="text-[#CFC3B5]">النجوم المتزامنة في السحابة</span>
-                  <span className="inline-flex items-center gap-1.5 font-mono text-sm font-bold text-[#E5CB94] tabular-nums">
-                    <Star className="h-4 w-4 fill-[#C9A255] text-[#C9A255]" />
+                <div className="flex items-center justify-between rounded-lg border border-[#38BDF8]/20 bg-[#1E335F] px-4 py-3 text-xs">
+                  <span className="text-[#C2CCEE]">النجوم المتزامنة في السحابة</span>
+                  <span className="inline-flex items-center gap-1.5 font-mono text-sm font-bold text-[#C084FC] tabular-nums">
+                    <Star className="h-4 w-4 fill-[#38BDF8] text-[#38BDF8]" />
                     {profile.stars}
                   </span>
                 </div>
 
-                <p className="text-xs leading-relaxed text-[#A89A8A]">
+                <p className="text-xs leading-relaxed text-[#A8BFE5]">
                   {isSyncing
                     ? 'جارٍ تحديث بياناتك مع السحابة الآن...'
                     : 'يتم حفظ النجوم، نقاط الخبرة، السمعة، وسجل الأحكام تلقائياً في حسابك السحابي الخاص.'}
@@ -700,7 +716,7 @@ export default function App() {
                   <button
                     type="button"
                     onClick={() => setShowAccountModal(false)}
-                    className="rounded-lg bg-[#C9A255] px-5 py-2.5 text-xs font-bold text-[#0D0B0A] hover:bg-[#D8B56C] transition-colors cursor-pointer"
+                    className="rounded-lg bg-[#38BDF8] px-5 py-2.5 text-xs font-bold text-[#0D1D35] hover:bg-[#7DD3FC] transition-colors cursor-pointer"
                   >
                     متابعة اللعب
                   </button>
@@ -708,11 +724,11 @@ export default function App() {
               </div>
             ) : (
               <div className="space-y-4">
-                <div className="space-y-2.5 text-sm leading-relaxed text-[#CFC3B5]">
+                <div className="space-y-2.5 text-sm leading-relaxed text-[#C2CCEE]">
                   <p>
                     سجّل دخولك بحساب Google لحفظ تقدّمك الحالي ومزامنة النجوم (+10 لكل قضية صحيحة)، ومستوى القاضي، وسمعته، وسجل الأحكام عبر جميع أجهزتك.
                   </p>
-                  <p className="text-xs text-[#A89A8A]">
+                  <p className="text-xs text-[#A8BFE5]">
                     لن نفقد أي تقدّم محلي — عند الربط الأول تُدمج بياناتك الحالية وتُرفع بأمان إلى حسابك السحابي الخاص.
                   </p>
                 </div>
@@ -727,7 +743,7 @@ export default function App() {
                   <button
                     type="button"
                     onClick={() => setShowAccountModal(false)}
-                    className="rounded-lg border border-[#C9A255]/25 px-4 py-2.5 text-xs font-bold text-[#CFC3B5] hover:bg-[#241F1B] transition-colors cursor-pointer"
+                    className="rounded-lg border border-[#38BDF8]/25 px-4 py-2.5 text-xs font-bold text-[#C2CCEE] hover:bg-[#2c2e6b] transition-colors cursor-pointer"
                   >
                     لاحقاً
                   </button>
@@ -735,7 +751,7 @@ export default function App() {
                     type="button"
                     onClick={handleSignInGoogle}
                     disabled={!authReady || isSyncing}
-                    className="inline-flex items-center justify-center gap-2 rounded-lg bg-[#C9A255] px-5 py-2.5 text-xs font-bold text-[#0D0B0A] hover:bg-[#D8B56C] disabled:opacity-60 transition-colors cursor-pointer"
+                    className="inline-flex items-center justify-center gap-2 rounded-lg bg-[#38BDF8] px-5 py-2.5 text-xs font-bold text-[#0D1D35] hover:bg-[#7DD3FC] disabled:opacity-60 transition-colors cursor-pointer"
                   >
                     {isSyncing ? (
                       <>

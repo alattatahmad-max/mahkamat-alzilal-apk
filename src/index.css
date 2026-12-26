@@ -4,16 +4,16 @@
   --font-display: "Amiri", Georgia, serif;
   --font-sans: "Tajawal", system-ui, -apple-system, sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, monospace;
-  --color-mahogany-950: #0d0b0a;
-  --color-mahogany-900: #14110f;
-  --color-mahogany-850: #1b1714;
-  --color-mahogany-800: #231e1a;
-  --color-brass-500: #c9a255;
-  --color-brass-400: #d8b56c;
-  --color-brass-300: #e5cb94;
-  --color-ink-100: #efe8dc;
-  --color-ink-300: #c6baab;
-  --color-ink-500: #938678;
+  --color-mahogany-950: #0d1d35;
+  --color-mahogany-900: #13294b;
+  --color-mahogany-850: #1a3059;
+  --color-mahogany-800: #28336f;
+  --color-brass-500: #38bdf8;
+  --color-brass-400: #7dd3fc;
+  --color-brass-300: #c084fc;
+  --color-ink-100: #e8eeff;
+  --color-ink-300: #b8c3e8;
+  --color-ink-500: #95aed8;
   --color-crimson-700: #9e2a2b;
   --color-crimson-500: #c43f40;
   --color-emerald-700: #1e6b52;
@@ -23,16 +23,21 @@
 @layer base {
   html {
     font-family: var(--font-sans);
-    background-color: #0d0b0a;
-    color: #efe8dc;
+    background-color: #0d1d35;
+    color: #e8eeff;
     color-scheme: dark;
     scroll-behavior: smooth;
     overscroll-behavior: none;
   }
 
   body {
-    background-color: #0d0b0a;
-    color: #efe8dc;
+    background-color: #0d1d35;
+    background-image:
+      radial-gradient(circle at 10% 6%, rgba(56, 189, 248, 0.24), transparent 44%),
+      radial-gradient(circle at 90% 18%, rgba(168, 85, 247, 0.22), transparent 46%),
+      radial-gradient(circle at 48% 96%, rgba(126, 34, 206, 0.18), transparent 50%);
+    background-attachment: fixed;
+    color: #e8eeff;
     overscroll-behavior: none;
     padding-top: env(safe-area-inset-top);
     padding-bottom: env(safe-area-inset-bottom);
@@ -50,21 +55,21 @@
   }
 }
 
-/* Deep dark archival dossier surface (replaces light parchment completely) */
+/* Crisp sky-blue & amethyst-purple dossier surface */
 .dark-dossier {
-  background-color: #171412;
+  background-color: #172c52;
   background-image:
-    radial-gradient(circle at 18% 12%, rgba(201, 162, 85, 0.06), transparent 45%),
-    radial-gradient(circle at 82% 88%, rgba(158, 42, 43, 0.04), transparent 40%);
-  color: #efe8dc;
+    radial-gradient(circle at 16% 12%, rgba(56, 189, 248, 0.15), transparent 48%),
+    radial-gradient(circle at 84% 88%, rgba(168, 85, 247, 0.15), transparent 46%);
+  color: #e8eeff;
 }
 
 .parchment-sheet {
-  background-color: #171412;
+  background-color: #172c52;
   background-image:
-    radial-gradient(circle at 18% 12%, rgba(201, 162, 85, 0.06), transparent 45%),
-    radial-gradient(circle at 82% 88%, rgba(158, 42, 43, 0.04), transparent 40%);
-  color: #efe8dc;
+    radial-gradient(circle at 16% 12%, rgba(56, 189, 248, 0.15), transparent 48%),
+    radial-gradient(circle at 84% 88%, rgba(168, 85, 247, 0.15), transparent 46%);
+  color: #e8eeff;
 }
 
 @keyframes courtroomFadeIn {
@@ -136,12 +141,12 @@
   height: 8px;
 }
 ::-webkit-scrollbar-track {
-  background: #0d0b0a;
+  background: #0d1d35;
 }
 ::-webkit-scrollbar-thumb {
-  background: #2f2822;
+  background: #423a90;
   border-radius: 4px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #c9a255;
+  background: #38bdf8;
 }

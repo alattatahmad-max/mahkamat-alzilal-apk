@@ -56,27 +56,27 @@ export const CourtroomView: React.FC<CourtroomViewProps> = ({
   return (
     <div className="animate-chamber mx-auto max-w-5xl px-4 sm:px-6 lg:px-8 py-8 pb-16 space-y-8">
       {/* Header Banner */}
-      <div className="relative rounded-xl overflow-hidden border border-[#C9A255]/25">
+      <div className="relative rounded-xl overflow-hidden border border-[#38BDF8]/25">
         <SafeImage
           src={COURT_IMAGES.gavelSeal}
           alt="مطرقة القاضي وميزان العدالة"
           className="h-48 sm:h-56 w-full object-cover object-center"
           fallbackLabel="منصة النطق بالحكم"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#14110F] via-[#14110F]/65 to-[#14110F]/20" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#13294B] via-[#13294B]/65 to-[#13294B]/20" />
         <div className="absolute bottom-0 right-0 left-0 p-6 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
           <div className="space-y-1">
-            <p className="text-xs text-[#E5CB94]">
+            <p className="text-xs text-[#C084FC]">
               جلسة النطق بالحكم النهائي · قضية {legalCase.caseNumber}
             </p>
-            <h1 className="font-display text-3xl sm:text-4xl font-bold text-[#F6F0E4]">
+            <h1 className="font-display text-3xl sm:text-4xl font-bold text-[#F0F4FF]">
               {legalCase.title}
             </h1>
           </div>
           <button
             type="button"
             onClick={onReturnToInvestigation}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-[#C9A255]/40 bg-[#14110F]/80 px-4 py-2 text-xs font-medium text-[#E5CB94] hover:bg-[#241F1B] transition-colors self-start sm:self-auto whitespace-nowrap shrink-0 cursor-pointer"
+            className="inline-flex items-center gap-1.5 rounded-lg border border-[#38BDF8]/40 bg-[#13294B]/80 px-4 py-2 text-xs font-medium text-[#C084FC] hover:bg-[#2c2e6b] transition-colors self-start sm:self-auto whitespace-nowrap shrink-0 cursor-pointer"
           >
             <ArrowRight className="h-3.5 w-3.5" />
             <span>العودة لملف التحقيق</span>
@@ -89,27 +89,27 @@ export const CourtroomView: React.FC<CourtroomViewProps> = ({
         className={`rounded-xl border p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 ${
           isReadyToRule
             ? 'border-[#2C9674]/45 bg-[#152822]'
-            : 'border-[#C9A255]/40 bg-[#251E14]'
+            : 'border-[#38BDF8]/40 bg-[#2e2f6e]'
         }`}
       >
         <div className="flex items-start gap-3">
           {isReadyToRule ? (
             <CheckCircle2 className="h-5 w-5 text-[#67D4AC] shrink-0 mt-0.5" />
           ) : (
-            <AlertTriangle className="h-5 w-5 text-[#E5CB94] shrink-0 mt-0.5" />
+            <AlertTriangle className="h-5 w-5 text-[#C084FC] shrink-0 mt-0.5" />
           )}
           <div className="space-y-1">
-            <p className="font-bold text-sm text-[#F6F0E4]">
+            <p className="font-bold text-sm text-[#F0F4FF]">
               {isReadyToRule
                 ? 'التحقيق مكتمل بنسبة كافية لإصدار حكم موثّق'
                 : 'تنبيه: ما زالت هناك أدلة حاسمة أو تناقضات لم تُكشف'}
             </p>
-            <p className="text-xs text-[#D5C9BA] tabular-nums">
+            <p className="text-xs text-[#C5CEF0] tabular-nums">
               أدلة مجمعة: {progress.collectedEvidenceIds.length}/{legalCase.evidence.length} · الأدلة الحاسمة المفحوصة: {decisiveChecked}/{totalDecisive} · التناقضات المكشوفة:{' '}
               {contradictionsFound}/{totalContradictions} · سمعتك الحالية: {profile.reputation}/100
             </p>
             {progress.hypothesisChoice && (
-              <p className="text-[11px] text-[#E5CB94]">
+              <p className="text-[11px] text-[#C084FC]">
                 تم جلب فرضيتك الأولية من دفتر التحضير تلقائياً.
               </p>
             )}
@@ -124,10 +124,10 @@ export const CourtroomView: React.FC<CourtroomViewProps> = ({
       {/* Verdict Options */}
       <div className="space-y-4">
         <div className="space-y-1">
-          <h2 className="font-display text-2xl font-bold text-[#F6F0E4]">
+          <h2 className="font-display text-2xl font-bold text-[#F0F4FF]">
             اختر منطوق الحكم النهائي
           </h2>
-          <p className="text-sm text-[#CFC3B5]">
+          <p className="text-sm text-[#C2CCEE]">
             حدد ما إذا كنت ستُدين أحد المشتبه بهم أو تُصدر حكماً بالبراءة للجميع.
           </p>
         </div>
@@ -146,25 +146,25 @@ export const CourtroomView: React.FC<CourtroomViewProps> = ({
                 className={`w-full text-right rounded-xl border p-5 transition-colors cursor-pointer ${
                   active
                     ? 'border-[#C43F40] bg-[#2D1919]'
-                    : 'border-[#C9A255]/20 bg-[#1D1916] hover:border-[#C9A255]/55'
+                    : 'border-[#38BDF8]/20 bg-[#1E335F] hover:border-[#38BDF8]/55'
                 }`}
               >
                 <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
                   <div>
-                    <p className="font-display text-2xl font-bold text-[#F6F0E4]">
+                    <p className="font-display text-2xl font-bold text-[#F0F4FF]">
                       إدانة: {suspect.name}
                     </p>
-                    <p className="text-xs text-[#B4A696] mt-0.5">{suspect.role}</p>
+                    <p className="text-xs text-[#A4B1DC] mt-0.5">{suspect.role}</p>
                   </div>
                   <span
                     className={`text-xs font-bold ${
-                      active ? 'text-[#EC7B7C]' : 'text-[#A89A8A]'
+                      active ? 'text-[#EC7B7C]' : 'text-[#A8BFE5]'
                     }`}
                   >
                     {active ? 'مُختار للحكم' : 'تحديد للإدانة'}
                   </span>
                 </div>
-                <p className="text-sm text-[#CFC3B5] leading-relaxed">
+                <p className="text-sm text-[#C2CCEE] leading-relaxed">
                   «{suspect.courtroomStatement}»
                 </p>
               </button>
@@ -181,26 +181,26 @@ export const CourtroomView: React.FC<CourtroomViewProps> = ({
             className={`w-full text-right rounded-xl border p-5 transition-colors cursor-pointer ${
               selectedChoice === 'acquit_all'
                 ? 'border-[#2C9674] bg-[#152822]'
-                : 'border-[#C9A255]/20 bg-[#1D1916] hover:border-[#2C9674]/60'
+                : 'border-[#38BDF8]/20 bg-[#1E335F] hover:border-[#2C9674]/60'
             }`}
           >
             <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
               <div className="flex items-center gap-2.5">
                 <ShieldCheck className="h-5 w-5 text-[#67D4AC]" />
                 <div>
-                  <p className="font-display text-2xl font-bold text-[#F6F0E4]">
+                  <p className="font-display text-2xl font-bold text-[#F0F4FF]">
                     {legalCase.suspects.length === 1
                       ? `الحكم ببراءة المتهم (${legalCase.suspects[0].name})`
                       : 'الحكم ببراءة جميع المشتبه بهم'}
                   </p>
-                  <p className="text-xs text-[#B4A696] mt-0.5">
+                  <p className="text-xs text-[#A4B1DC] mt-0.5">
                     إسقاط التهم لثبوت البراءة أو عدم كفاية الأدلة القطعية ضدهم
                   </p>
                 </div>
               </div>
               <span
                 className={`text-xs font-bold ${
-                  selectedChoice === 'acquit_all' ? 'text-[#67D4AC]' : 'text-[#A89A8A]'
+                  selectedChoice === 'acquit_all' ? 'text-[#67D4AC]' : 'text-[#A8BFE5]'
                 }`}
               >
                 {selectedChoice === 'acquit_all' ? 'مُختار للحكم' : 'تحديد للبراءة'}
@@ -211,9 +211,9 @@ export const CourtroomView: React.FC<CourtroomViewProps> = ({
       </div>
 
       {/* Seal Verdict Confirmation */}
-      <div className="rounded-xl border border-[#C9A255]/25 bg-[#1D1916] p-6 space-y-4">
-        <div className="flex items-start gap-3 text-sm text-[#CFC3B5]">
-          <Scale className="h-5 w-5 text-[#C9A255] shrink-0 mt-0.5" />
+      <div className="rounded-xl border border-[#38BDF8]/25 bg-[#1E335F] p-6 space-y-4">
+        <div className="flex items-start gap-3 text-sm text-[#C2CCEE]">
+          <Scale className="h-5 w-5 text-[#38BDF8] shrink-0 mt-0.5" />
           <p className="leading-relaxed">
             {selectedChoice === null
               ? 'اختر منطوق الحكم أعلاه ثم أكّد ختمه. بمجرد طرق المطرقة لا يمكن التراجع عن أثر الحكم على سمعة القاضي.'
@@ -229,7 +229,7 @@ export const CourtroomView: React.FC<CourtroomViewProps> = ({
               type="button"
               disabled={!selectedChoice}
               onClick={() => setConfirming(true)}
-              className="inline-flex items-center gap-2 rounded-lg bg-[#C9A255] px-6 py-3 text-sm font-bold text-[#14110F] hover:bg-[#D8B56C] disabled:opacity-40 disabled:cursor-not-allowed transition-colors cursor-pointer"
+              className="inline-flex items-center gap-2 rounded-lg bg-[#38BDF8] px-6 py-3 text-sm font-bold text-[#13294B] hover:bg-[#7DD3FC] disabled:opacity-40 disabled:cursor-not-allowed transition-colors cursor-pointer"
             >
               <Gavel className="h-4 w-4" />
               <span>مراجعة وختم الحكم</span>
@@ -239,14 +239,14 @@ export const CourtroomView: React.FC<CourtroomViewProps> = ({
               <button
                 type="button"
                 onClick={() => setConfirming(false)}
-                className="rounded-lg border border-[#C9A255]/30 px-4 py-2.5 text-sm text-[#CFC3B5] hover:text-[#F6F0E4] cursor-pointer"
+                className="rounded-lg border border-[#38BDF8]/30 px-4 py-2.5 text-sm text-[#C2CCEE] hover:text-[#F0F4FF] cursor-pointer"
               >
                 تراجع
               </button>
               <button
                 type="button"
                 onClick={handleConfirm}
-                className={`inline-flex items-center gap-2 rounded-lg px-6 py-3 text-sm font-bold text-[#F6F0E4] transition-colors cursor-pointer ${
+                className={`inline-flex items-center gap-2 rounded-lg px-6 py-3 text-sm font-bold text-[#F0F4FF] transition-colors cursor-pointer ${
                   selectedChoice === 'acquit_all'
                     ? 'bg-[#1E6B52] hover:bg-[#258063]'
                     : 'bg-[#9E2A2B] hover:bg-[#B43536]'

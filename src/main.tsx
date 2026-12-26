@@ -9,7 +9,7 @@ import './index.css';
 const isNativeApp = Capacitor.isNativePlatform();
 
 if (isNativeApp) {
-  StatusBar.setBackgroundColor({color: '#0D0B0A'}).catch(() => {});
+  StatusBar.setBackgroundColor({color: '#0D1D35'}).catch(() => {});
   StatusBar.setStyle({style: Style.Dark}).catch(() => {});
   window.addEventListener('load', () => {
     window.setTimeout(() => {

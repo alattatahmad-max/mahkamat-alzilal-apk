@@ -60,8 +60,8 @@ interface FeedbackBanner {
 
 const EVIDENCE_TAG_OPTIONS: { id: EvidenceTag; label: string; className: string }[] = [
   { id: 'decisive', label: 'دليل حاسم', className: 'text-[#67D4AC] border-[#2C9674]/60 bg-[#132620]' },
-  { id: 'suspicious', label: 'مشبوه', className: 'text-[#E5CB94] border-[#C9A255]/60 bg-[#262015]' },
-  { id: 'dismissed', label: 'مستبعد', className: 'text-[#A89A8A] border-[#594B3E]/60 bg-[#1C1815]' },
+  { id: 'suspicious', label: 'مشبوه', className: 'text-[#C084FC] border-[#38BDF8]/60 bg-[#302f72]' },
+  { id: 'dismissed', label: 'مستبعد', className: 'text-[#A8BFE5] border-[#6E61BF]/60 bg-[#1B325C]' },
 ];
 
 const NOTE_CATEGORIES: NoteCategory[] = ['دليل', 'شاهد', 'زمن', 'استنتاج'];
@@ -423,9 +423,9 @@ export const InvestigationView: React.FC<InvestigationViewProps> = ({
   return (
     <div className="animate-chamber mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 py-6 pb-16 space-y-6">
       {/* Compact Session Header */}
-      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-[#C9A255]/20 pb-5">
+      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-[#38BDF8]/20 pb-5">
         <div className="space-y-1">
-          <div className="flex flex-wrap items-center gap-2 text-xs text-[#D8B56C]">
+          <div className="flex flex-wrap items-center gap-2 text-xs text-[#7DD3FC]">
             <button
               type="button"
               onClick={onBackToCases}
@@ -440,24 +440,24 @@ export const InvestigationView: React.FC<InvestigationViewProps> = ({
             <span aria-hidden="true">·</span>
             <span>{legalCase.courtDivision}</span>
           </div>
-          <h1 className="font-display text-3xl font-bold text-[#EFE8DC]">
+          <h1 className="font-display text-3xl font-bold text-[#E8EEFF]">
             {legalCase.title}
           </h1>
-          <p className="text-xs text-[#A59889]">{legalCase.charge}</p>
+          <p className="text-xs text-[#A4BCE3]">{legalCase.charge}</p>
         </div>
 
         <div className="flex flex-wrap items-center gap-3">
-          <div className="text-xs text-[#C6BAAB] flex items-center gap-4 px-3.5 py-2 rounded-lg bg-[#171412] border border-[#C9A255]/20 tabular-nums">
+          <div className="text-xs text-[#B8C3E8] flex items-center gap-4 px-3.5 py-2 rounded-lg bg-[#172c52] border border-[#38BDF8]/20 tabular-nums">
             <span>
               جاهزية الجلسة:{' '}
-              <strong className={readinessPercent >= 80 ? 'text-[#67D4AC]' : 'text-[#E5CB94]'}>
+              <strong className={readinessPercent >= 80 ? 'text-[#67D4AC]' : 'text-[#C084FC]'}>
                 {readinessPercent}%
               </strong>
             </span>
-            <span aria-hidden="true" className="text-[#463C33]">|</span>
+            <span aria-hidden="true" className="text-[#5f54b0]">|</span>
             <span>
               هفوات الجلسة:{' '}
-              <strong className={progress.mistakeCount >= 2 ? 'text-[#EC7B7C]' : 'text-[#EFE8DC]'}>
+              <strong className={progress.mistakeCount >= 2 ? 'text-[#EC7B7C]' : 'text-[#E8EEFF]'}>
                 {progress.mistakeCount}
               </strong>
             </span>
@@ -466,7 +466,7 @@ export const InvestigationView: React.FC<InvestigationViewProps> = ({
           <button
             type="button"
             onClick={onEnterCourtroom}
-            className="inline-flex items-center gap-2 rounded-lg bg-[#C9A255] px-5 py-2.5 text-sm font-bold text-[#0D0B0A] hover:bg-[#D8B56C] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+            className="inline-flex items-center gap-2 rounded-lg bg-[#38BDF8] px-5 py-2.5 text-sm font-bold text-[#0D1D35] hover:bg-[#7DD3FC] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
           >
             <Gavel className="h-4 w-4" />
             <span>افتتاح جلسة المحكمة</span>
@@ -483,7 +483,7 @@ export const InvestigationView: React.FC<InvestigationViewProps> = ({
               ? 'border-[#2C9674]/55 bg-[#12221D] text-[#E6F7F1]'
               : feedback.type === 'error'
               ? 'border-[#C43F40]/60 bg-[#271414] text-[#FDECEC] animate-shake'
-              : 'border-[#C9A255]/50 bg-[#211C13] text-[#F3E9D4]'
+              : 'border-[#38BDF8]/50 bg-[#25346A] text-[#EAEFFF]'
           }`}
         >
           <div className="flex items-start gap-3">
@@ -492,7 +492,7 @@ export const InvestigationView: React.FC<InvestigationViewProps> = ({
             ) : feedback.type === 'error' ? (
               <AlertCircle className="h-5 w-5 text-[#EC7B7C] shrink-0 mt-0.5" />
             ) : (
-              <FileSearch className="h-5 w-5 text-[#E5CB94] shrink-0 mt-0.5" />
+              <FileSearch className="h-5 w-5 text-[#C084FC] shrink-0 mt-0.5" />
             )}
             <div>
               <p className="font-bold text-sm">{feedback.title}</p>
@@ -511,7 +511,7 @@ export const InvestigationView: React.FC<InvestigationViewProps> = ({
       )}
 
       {/* Segmented Investigation Tabs */}
-      <div className="flex items-center gap-1 overflow-x-auto rounded-lg bg-[#171412] border border-[#C9A255]/20 p-1">
+      <div className="flex items-center gap-1 overflow-x-auto rounded-lg bg-[#172c52] border border-[#38BDF8]/20 p-1">
         {tabs.map((tab) => {
           const active = activeTab === tab.id;
           return (
@@ -521,15 +521,15 @@ export const InvestigationView: React.FC<InvestigationViewProps> = ({
               onClick={() => setActiveTab(tab.id)}
               className={`px-3.5 py-2 text-xs sm:text-sm rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer flex items-center gap-2 ${
                 active
-                  ? 'bg-[#C9A255] text-[#0D0B0A] font-bold'
-                  : 'text-[#C6BAAB] hover:text-[#EFE8DC] hover:bg-[#221D19]'
+                  ? 'bg-[#38BDF8] text-[#0D1D35] font-bold'
+                  : 'text-[#B8C3E8] hover:text-[#E8EEFF] hover:bg-[#27336D]'
               }`}
             >
               <span>{tab.label}</span>
               {tab.count && (
                 <span
                   className={`font-mono text-[11px] tabular-nums ${
-                    active ? 'text-[#0D0B0A]/80' : 'text-[#938678]'
+                    active ? 'text-[#0D1D35]/80' : 'text-[#95aed8]'
                   }`}
                 >
                   {tab.count}
@@ -547,13 +547,13 @@ export const InvestigationView: React.FC<InvestigationViewProps> = ({
           {activeTab === 'scene' && (
             <div className="space-y-5">
               {/* Case Briefing Strip (Completely Dark) */}
-              <div className="dark-dossier rounded-xl border border-[#C9A255]/20 p-5 sm:p-6 space-y-4">
-                <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[#A59889] border-b border-[#C9A255]/15 pb-3">
+              <div className="dark-dossier rounded-xl border border-[#38BDF8]/20 p-5 sm:p-6 space-y-4">
+                <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[#A4BCE3] border-b border-[#38BDF8]/15 pb-3">
                   <span>{legalCase.location}</span>
                   <span aria-hidden="true">·</span>
                   <span>{legalCase.dateLabel}</span>
                 </div>
-                <p className="text-sm sm:text-base leading-[1.85] text-[#DDD3C5]">
+                <p className="text-sm sm:text-base leading-[1.85] text-[#CFD8F5]">
                   {legalCase.briefing}
                 </p>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1 text-xs leading-relaxed">
@@ -569,25 +569,25 @@ export const InvestigationView: React.FC<InvestigationViewProps> = ({
               </div>
 
               {/* Interactive Crime Scene Viewport */}
-              <div className="rounded-xl border border-[#C9A255]/25 bg-[#14110F] overflow-hidden">
-                <div className="px-5 py-3.5 border-b border-[#C9A255]/15 flex flex-wrap items-center justify-between gap-2">
-                  <div className="flex items-center gap-2 text-sm font-bold text-[#E5CB94]">
+              <div className="rounded-xl border border-[#38BDF8]/25 bg-[#13294B] overflow-hidden">
+                <div className="px-5 py-3.5 border-b border-[#38BDF8]/15 flex flex-wrap items-center justify-between gap-2">
+                  <div className="flex items-center gap-2 text-sm font-bold text-[#C084FC]">
                     <Crosshair className="h-4 w-4" />
                     <span>{sceneMeta.sceneTitle}</span>
                   </div>
-                  <span className="font-mono text-xs text-[#A59889] tabular-nums">
+                  <span className="font-mono text-xs text-[#A4BCE3] tabular-nums">
                     مجموع: {progress.collectedEvidenceIds.length}/{legalCase.evidence.length}
                   </span>
                 </div>
 
-                <div className="relative h-[300px] sm:h-[360px] bg-[#0D0B0A]">
+                <div className="relative h-[300px] sm:h-[360px] bg-[#0D1D35]">
                   <SafeImage
                     src={sceneMeta.sceneImage}
                     alt={sceneMeta.sceneTitle}
                     className="h-full w-full object-cover brightness-[0.55] contrast-[1.08]"
                     fallbackLabel={sceneMeta.sceneTitle}
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#0D0B0A]/85 via-transparent to-[#0D0B0A]/45" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#0D1D35]/85 via-transparent to-[#0D1D35]/45" />
 
                   {/* Interactive Evidence Hotspots */}
                   {sceneMeta.hotspots.map((spot) => {
@@ -613,27 +613,27 @@ export const InvestigationView: React.FC<InvestigationViewProps> = ({
                         className={`absolute -translate-x-1/2 -translate-y-1/2 rounded-lg border px-2.5 py-1.5 text-xs font-bold transition-transform hover:scale-105 cursor-pointer flex items-center gap-1.5 shadow-lg ${
                           isCollected
                             ? 'bg-[#132620]/90 border-[#2C9674]/70 text-[#67D4AC]'
-                            : 'bg-[#1C1712]/95 border-[#D8B56C] text-[#F4E7C9]'
+                            : 'bg-[#1B325C]/95 border-[#7DD3FC] text-[#EBE9FF]'
                         }`}
                         title={spot.hint}
                       >
                         {isCollected ? (
                           <CheckCircle2 className="h-3.5 w-3.5 shrink-0" />
                         ) : (
-                          <Search className="h-3.5 w-3.5 shrink-0 text-[#D8B56C]" />
+                          <Search className="h-3.5 w-3.5 shrink-0 text-[#7DD3FC]" />
                         )}
                         <span className="font-mono whitespace-nowrap">{ev.code}</span>
                       </button>
                     );
                   })}
 
-                  <div className="absolute bottom-3 right-4 left-4 text-xs text-[#D5C9BA]">
+                  <div className="absolute bottom-3 right-4 left-4 text-xs text-[#C5CEF0]">
                     {sceneMeta.sceneDescription}
                   </div>
                 </div>
 
                 {/* Accessible Hotspot Index List */}
-                <div className="divide-y divide-[#C9A255]/10 bg-[#171412]">
+                <div className="divide-y divide-[#38BDF8]/10 bg-[#172c52]">
                   {sceneMeta.hotspots.map((spot) => {
                     const ev = legalCase.evidence.find((e) => e.id === spot.evidenceId);
                     if (!ev) return null;
@@ -644,12 +644,12 @@ export const InvestigationView: React.FC<InvestigationViewProps> = ({
                         className="px-5 py-3.5 flex flex-wrap items-center justify-between gap-3"
                       >
                         <div className="space-y-0.5">
-                          <div className="flex items-center gap-2 text-xs text-[#A59889]">
-                            <span className="font-mono text-[#E5CB94]">{ev.code}</span>
+                          <div className="flex items-center gap-2 text-xs text-[#A4BCE3]">
+                            <span className="font-mono text-[#C084FC]">{ev.code}</span>
                             <span aria-hidden="true">·</span>
                             <span>{spot.zoneLabel}</span>
                           </div>
-                          <p className="text-sm font-bold text-[#EFE8DC]">
+                          <p className="text-sm font-bold text-[#E8EEFF]">
                             {isCollected ? ev.title : spot.hint}
                           </p>
                         </div>
@@ -667,7 +667,7 @@ export const InvestigationView: React.FC<InvestigationViewProps> = ({
                           <button
                             type="button"
                             onClick={() => handleCollectEvidence(ev.id)}
-                            className="inline-flex items-center gap-1.5 rounded-lg bg-[#C9A255] px-3.5 py-1.5 text-xs font-bold text-[#0D0B0A] hover:bg-[#D8B56C] transition-colors cursor-pointer whitespace-nowrap shrink-0"
+                            className="inline-flex items-center gap-1.5 rounded-lg bg-[#38BDF8] px-3.5 py-1.5 text-xs font-bold text-[#0D1D35] hover:bg-[#7DD3FC] transition-colors cursor-pointer whitespace-nowrap shrink-0"
                           >
                             <Search className="h-3.5 w-3.5" />
                             <span>جمع الدليل</span>
@@ -685,14 +685,14 @@ export const InvestigationView: React.FC<InvestigationViewProps> = ({
           {activeTab === 'evidence' && (
             <div className="space-y-4">
               {collectedEvidenceList.length === 0 ? (
-                <div className="rounded-xl border border-[#C9A255]/20 bg-[#171412] p-10 text-center space-y-4">
-                  <p className="text-sm text-[#C6BAAB]">
+                <div className="rounded-xl border border-[#38BDF8]/20 bg-[#172c52] p-10 text-center space-y-4">
+                  <p className="text-sm text-[#B8C3E8]">
                     حقيبة الأدلة فارغة حالياً. توجّه إلى مسرح الجريمة لجمع الأدلة المادية والمستندات أولاً.
                   </p>
                   <button
                     type="button"
                     onClick={() => setActiveTab('scene')}
-                    className="inline-flex items-center gap-2 rounded-lg bg-[#C9A255] px-5 py-2.5 text-xs font-bold text-[#0D0B0A] hover:bg-[#D8B56C] cursor-pointer"
+                    className="inline-flex items-center gap-2 rounded-lg bg-[#38BDF8] px-5 py-2.5 text-xs font-bold text-[#0D1D35] hover:bg-[#7DD3FC] cursor-pointer"
                   >
                     <span>الذهاب إلى مسرح الجريمة</span>
                     <ArrowLeft className="h-3.5 w-3.5" />
@@ -701,7 +701,7 @@ export const InvestigationView: React.FC<InvestigationViewProps> = ({
               ) : (
                 <>
                   {collectedEvidenceList.length < legalCase.evidence.length && (
-                    <div className="rounded-lg border border-[#C9A255]/25 bg-[#1C1814] px-4 py-3 text-xs text-[#D8B56C] flex items-center justify-between gap-3">
+                    <div className="rounded-lg border border-[#38BDF8]/25 bg-[#1B325C] px-4 py-3 text-xs text-[#7DD3FC] flex items-center justify-between gap-3">
                       <span className="tabular-nums">
                         تم جمع {collectedEvidenceList.length} من أصل {legalCase.evidence.length} أدلة من مسرح الجريمة.
                       </span>
@@ -724,20 +724,20 @@ export const InvestigationView: React.FC<InvestigationViewProps> = ({
                         key={item.id}
                         className={`rounded-xl border p-5 sm:p-6 space-y-4 ${
                           isInspected
-                            ? 'dark-dossier border-[#C9A255]/45'
-                            : 'bg-[#171412] border-[#C9A255]/20'
+                            ? 'dark-dossier border-[#38BDF8]/45'
+                            : 'bg-[#172c52] border-[#38BDF8]/20'
                         }`}
                       >
                         <div className="flex flex-wrap items-start justify-between gap-3">
                           <div className="space-y-1">
-                            <div className="flex flex-wrap items-center gap-2 text-xs text-[#A59889]">
-                              <span className="font-mono font-semibold text-[#E5CB94]">{item.code}</span>
+                            <div className="flex flex-wrap items-center gap-2 text-xs text-[#A4BCE3]">
+                              <span className="font-mono font-semibold text-[#C084FC]">{item.code}</span>
                               <span aria-hidden="true">·</span>
                               <span>{item.category}</span>
                               <span aria-hidden="true">·</span>
                               <span>{item.timestamp}</span>
                             </div>
-                            <h3 className="font-display text-2xl font-bold text-[#EFE8DC]">
+                            <h3 className="font-display text-2xl font-bold text-[#E8EEFF]">
                               {item.title}
                             </h3>
                           </div>
@@ -752,7 +752,7 @@ export const InvestigationView: React.FC<InvestigationViewProps> = ({
                               <button
                                 type="button"
                                 onClick={() => handleInspectEvidence(item.id)}
-                                className="inline-flex items-center gap-1.5 rounded-lg bg-[#C9A255] px-4 py-2 text-xs font-bold text-[#0D0B0A] hover:bg-[#D8B56C] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                                className="inline-flex items-center gap-1.5 rounded-lg bg-[#38BDF8] px-4 py-2 text-xs font-bold text-[#0D1D35] hover:bg-[#7DD3FC] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
                               >
                                 <FileSearch className="h-3.5 w-3.5" />
                                 <span>فحص مخبري معمّق</span>
@@ -761,8 +761,8 @@ export const InvestigationView: React.FC<InvestigationViewProps> = ({
                           </div>
                         </div>
 
-                        <p className="text-sm leading-relaxed text-[#CFC3B5]">{item.summary}</p>
-                        <p className="text-xs text-[#938678]">موقع الجمع: {item.locationFound}</p>
+                        <p className="text-sm leading-relaxed text-[#C2CCEE]">{item.summary}</p>
+                        <p className="text-xs text-[#95aed8]">موقع الجمع: {item.locationFound}</p>
 
                         {isInspected && (
                           <div className="rounded-lg border border-[#2C9674]/35 bg-[#101F1A] p-4 space-y-2">
@@ -772,16 +772,16 @@ export const InvestigationView: React.FC<InvestigationViewProps> = ({
                             <p className="text-sm leading-relaxed text-[#E3EFEA]">
                               {item.deepInspectionNote}
                             </p>
-                            <p className="text-xs font-bold text-[#E5CB94] pt-1">
+                            <p className="text-xs font-bold text-[#C084FC] pt-1">
                               الخلاصة: {item.keyInsight}
                             </p>
                           </div>
                         )}
 
                         {/* Evidence Classification & Pin to Notes */}
-                        <div className="border-t border-[#C9A255]/15 pt-3 flex flex-wrap items-center justify-between gap-3">
+                        <div className="border-t border-[#38BDF8]/15 pt-3 flex flex-wrap items-center justify-between gap-3">
                           <div className="flex flex-wrap items-center gap-1.5">
-                            <span className="text-xs text-[#938678] ml-1">تصنيف القاضي:</span>
+                            <span className="text-xs text-[#95aed8] ml-1">تصنيف القاضي:</span>
                             {EVIDENCE_TAG_OPTIONS.map((opt) => (
                               <button
                                 key={opt.id}
@@ -790,7 +790,7 @@ export const InvestigationView: React.FC<InvestigationViewProps> = ({
                                 className={`px-2.5 py-1 text-[11px] rounded border transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
                                   currentTag === opt.id
                                     ? opt.className + ' font-bold'
-                                    : 'border-[#3B322A] text-[#938678] hover:text-[#EFE8DC]'
+                                    : 'border-[#5248A3] text-[#95aed8] hover:text-[#E8EEFF]'
                                 }`}
                               >
                                 {opt.label}
@@ -807,7 +807,7 @@ export const InvestigationView: React.FC<InvestigationViewProps> = ({
                                 item.code,
                               )
                             }
-                            className="inline-flex items-center gap-1.5 text-xs text-[#E5CB94] hover:underline cursor-pointer whitespace-nowrap shrink-0"
+                            className="inline-flex items-center gap-1.5 text-xs text-[#C084FC] hover:underline cursor-pointer whitespace-nowrap shrink-0"
                           >
                             <BookmarkPlus className="h-3.5 w-3.5" />
                             <span>إضافة للملاحظات</span>
@@ -836,12 +836,12 @@ export const InvestigationView: React.FC<InvestigationViewProps> = ({
                       onClick={() => setSelectedWitnessId(w.id)}
                       className={`rounded-lg border px-4 py-2 text-xs transition-colors cursor-pointer flex items-center gap-2 ${
                         isActive
-                          ? 'border-[#C9A255] bg-[#241E17] text-[#F2E3C2] font-bold'
-                          : 'border-[#C9A255]/20 bg-[#171412] text-[#C6BAAB] hover:text-[#EFE8DC]'
+                          ? 'border-[#38BDF8] bg-[#2c2e6b] text-[#E5E2FF] font-bold'
+                          : 'border-[#38BDF8]/20 bg-[#172c52] text-[#B8C3E8] hover:text-[#E8EEFF]'
                       }`}
                     >
                       <span>{w.name}</span>
-                      <span className="text-[11px] font-mono text-[#938678]">
+                      <span className="text-[11px] font-mono text-[#95aed8]">
                         {exposedCount > 0 ? `(${exposedCount} تناقض)` : w.credibilityLabel}
                       </span>
                     </button>
@@ -850,14 +850,14 @@ export const InvestigationView: React.FC<InvestigationViewProps> = ({
               </div>
 
               {selectedWitness && (
-                <article className="dark-dossier rounded-xl border border-[#C9A255]/25 p-5 sm:p-6 space-y-6">
+                <article className="dark-dossier rounded-xl border border-[#38BDF8]/25 p-5 sm:p-6 space-y-6">
                   {/* Witness Header */}
-                  <div className="flex flex-wrap items-start justify-between gap-3 border-b border-[#C9A255]/15 pb-4">
+                  <div className="flex flex-wrap items-start justify-between gap-3 border-b border-[#38BDF8]/15 pb-4">
                     <div>
-                      <h3 className="font-display text-2xl font-bold text-[#EFE8DC]">
+                      <h3 className="font-display text-2xl font-bold text-[#E8EEFF]">
                         {selectedWitness.name}
                       </h3>
-                      <div className="flex flex-wrap items-center gap-2 text-xs text-[#A59889] mt-1">
+                      <div className="flex flex-wrap items-center gap-2 text-xs text-[#A4BCE3] mt-1">
                         <span>{selectedWitness.role}</span>
                         <span aria-hidden="true">·</span>
                         <span>
@@ -868,7 +868,7 @@ export const InvestigationView: React.FC<InvestigationViewProps> = ({
                                 ? 'text-[#67D4AC]'
                                 : selectedWitness.credibilityLabel === 'مشبوهة'
                                 ? 'text-[#EC7B7C]'
-                                : 'text-[#E5CB94]'
+                                : 'text-[#C084FC]'
                             }
                           >
                             {selectedWitness.credibilityLabel}
@@ -876,16 +876,16 @@ export const InvestigationView: React.FC<InvestigationViewProps> = ({
                         </span>
                       </div>
                     </div>
-                    <MessageSquare className="h-5 w-5 text-[#C9A255]/70" />
+                    <MessageSquare className="h-5 w-5 text-[#38BDF8]/70" />
                   </div>
 
-                  <p className="text-xs text-[#C6BAAB]">
+                  <p className="text-xs text-[#B8C3E8]">
                     تقرير السلوك داخل الجلسة: {selectedWitness.demeanorNote}
                   </p>
 
                   {/* Section A: Structured Interrogation Questions */}
                   <div className="space-y-3">
-                    <h4 className="text-sm font-bold text-[#E5CB94]">
+                    <h4 className="text-sm font-bold text-[#C084FC]">
                       أسئلة الاستجواب التحضيري
                     </h4>
                     {(allWitnessQuestions[selectedWitness.id] ?? []).map((q) => {
@@ -893,12 +893,12 @@ export const InvestigationView: React.FC<InvestigationViewProps> = ({
                       return (
                         <div
                           key={q.id}
-                          className="rounded-lg border border-[#C9A255]/15 bg-[#120F0D] p-4 space-y-2.5"
+                          className="rounded-lg border border-[#38BDF8]/15 bg-[#102544] p-4 space-y-2.5"
                         >
                           <div className="flex flex-wrap items-center justify-between gap-3">
                             <div>
-                              <p className="text-[11px] text-[#A59889]">{q.topic}</p>
-                              <p className="text-sm font-bold text-[#EFE8DC] mt-0.5">
+                              <p className="text-[11px] text-[#A4BCE3]">{q.topic}</p>
+                              <p className="text-sm font-bold text-[#E8EEFF] mt-0.5">
                                 {q.question}
                               </p>
                             </div>
@@ -908,7 +908,7 @@ export const InvestigationView: React.FC<InvestigationViewProps> = ({
                                 onClick={() =>
                                   handleAskQuestion(q.id, selectedWitness.name, q.observation)
                                 }
-                                className="rounded-lg border border-[#C9A255]/45 px-3.5 py-1.5 text-xs font-bold text-[#E5CB94] hover:bg-[#C9A255] hover:text-[#0D0B0A] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                                className="rounded-lg border border-[#38BDF8]/45 px-3.5 py-1.5 text-xs font-bold text-[#C084FC] hover:bg-[#38BDF8] hover:text-[#0D1D35] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
                               >
                                 طرح السؤال
                               </button>
@@ -916,12 +916,12 @@ export const InvestigationView: React.FC<InvestigationViewProps> = ({
                           </div>
 
                           {asked && (
-                            <div className="border-t border-[#C9A255]/15 pt-3 space-y-2">
-                              <p className="text-sm leading-relaxed text-[#E3DACB]">
+                            <div className="border-t border-[#38BDF8]/15 pt-3 space-y-2">
+                              <p className="text-sm leading-relaxed text-[#D6DFFA]">
                                 «{q.answer}»
                               </p>
                               <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
-                                <span className="text-[#D8B56C]">
+                                <span className="text-[#7DD3FC]">
                                   ملاحظة المحقق: {q.observation}
                                 </span>
                                 <button
@@ -933,7 +933,7 @@ export const InvestigationView: React.FC<InvestigationViewProps> = ({
                                       q.topic,
                                     )
                                   }
-                                  className="inline-flex items-center gap-1 text-[#C6BAAB] hover:text-[#E5CB94] cursor-pointer whitespace-nowrap shrink-0"
+                                  className="inline-flex items-center gap-1 text-[#B8C3E8] hover:text-[#C084FC] cursor-pointer whitespace-nowrap shrink-0"
                                 >
                                   <BookmarkPlus className="h-3.5 w-3.5" />
                                   <span>تدوين</span>
@@ -947,8 +947,8 @@ export const InvestigationView: React.FC<InvestigationViewProps> = ({
                   </div>
 
                   {/* Section B: Official Statements & Confrontation */}
-                  <div className="space-y-3 pt-2 border-t border-[#C9A255]/15">
-                    <h4 className="text-sm font-bold text-[#E5CB94]">
+                  <div className="space-y-3 pt-2 border-t border-[#38BDF8]/15">
+                    <h4 className="text-sm font-bold text-[#C084FC]">
                       الإفادات الرسمية ومواجهة التناقض بالأدلة
                     </h4>
                     {selectedWitness.statements.map((stmt) => {
@@ -959,15 +959,15 @@ export const InvestigationView: React.FC<InvestigationViewProps> = ({
                           className={`rounded-lg border p-4 space-y-3 ${
                             isExposed
                               ? 'border-[#2C9674]/55 bg-[#11221D]'
-                              : 'border-[#C9A255]/20 bg-[#120F0D]'
+                              : 'border-[#38BDF8]/20 bg-[#102544]'
                           }`}
                         >
                           <div className="flex flex-wrap items-start justify-between gap-3">
                             <div className="space-y-1 flex-1 min-w-[200px]">
-                              <span className="font-mono text-[11px] text-[#A59889]">
+                              <span className="font-mono text-[11px] text-[#A4BCE3]">
                                 التوقيت المذكور: {stmt.timeMentioned}
                               </span>
-                              <p className="text-sm sm:text-base leading-relaxed text-[#EFE8DC]">
+                              <p className="text-sm sm:text-base leading-relaxed text-[#E8EEFF]">
                                 «{stmt.text}»
                               </p>
                             </div>
@@ -1015,16 +1015,16 @@ export const InvestigationView: React.FC<InvestigationViewProps> = ({
                     key={suspect.id}
                     className={`rounded-xl border p-6 space-y-4 ${
                       isHypothesis
-                        ? 'border-[#C9A255] bg-[#211C15]'
-                        : 'border-[#C9A255]/20 bg-[#171412]'
+                        ? 'border-[#38BDF8] bg-[#25346A]'
+                        : 'border-[#38BDF8]/20 bg-[#172c52]'
                     }`}
                   >
-                    <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#C9A255]/15 pb-3">
+                    <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#38BDF8]/15 pb-3">
                       <div>
-                        <h3 className="font-display text-2xl font-bold text-[#EFE8DC]">
+                        <h3 className="font-display text-2xl font-bold text-[#E8EEFF]">
                           {suspect.name}
                         </h3>
-                        <div className="flex items-center gap-2 text-xs text-[#A59889] mt-1">
+                        <div className="flex items-center gap-2 text-xs text-[#A4BCE3] mt-1">
                           <span>{suspect.role}</span>
                           <span aria-hidden="true">·</span>
                           <span className="tabular-nums">{suspect.age} عاماً</span>
@@ -1041,8 +1041,8 @@ export const InvestigationView: React.FC<InvestigationViewProps> = ({
                         }
                         className={`rounded-lg px-3.5 py-1.5 text-xs font-bold transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
                           isHypothesis
-                            ? 'bg-[#C9A255] text-[#0D0B0A]'
-                            : 'border border-[#C9A255]/35 text-[#E5CB94] hover:bg-[#2A231B]'
+                            ? 'bg-[#38BDF8] text-[#0D1D35]'
+                            : 'border border-[#38BDF8]/35 text-[#C084FC] hover:bg-[#37327C]'
                         }`}
                       >
                         {isHypothesis ? 'الفرضية الحالية ✓' : 'تحديد كفرضية إدانة'}
@@ -1051,18 +1051,18 @@ export const InvestigationView: React.FC<InvestigationViewProps> = ({
 
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
                       <div className="space-y-1">
-                        <p className="text-xs text-[#D8B56C] font-bold">الدافع المحتمل</p>
-                        <p className="text-[#C6BAAB] leading-relaxed">{suspect.motiveSummary}</p>
+                        <p className="text-xs text-[#7DD3FC] font-bold">الدافع المحتمل</p>
+                        <p className="text-[#B8C3E8] leading-relaxed">{suspect.motiveSummary}</p>
                       </div>
                       <div className="space-y-1">
-                        <p className="text-xs text-[#D8B56C] font-bold">حجة الغياب</p>
-                        <p className="text-[#C6BAAB] leading-relaxed">{suspect.alibiSummary}</p>
+                        <p className="text-xs text-[#7DD3FC] font-bold">حجة الغياب</p>
+                        <p className="text-[#B8C3E8] leading-relaxed">{suspect.alibiSummary}</p>
                       </div>
                     </div>
 
-                    <div className="rounded-lg bg-[#100D0B] border border-[#C9A255]/10 p-4">
-                      <p className="text-xs text-[#938678] mb-1">إفادة المتهم أمام المحكمة</p>
-                      <p className="text-sm text-[#EFE8DC] leading-relaxed">
+                    <div className="rounded-lg bg-[#0F2240] border border-[#38BDF8]/10 p-4">
+                      <p className="text-xs text-[#95aed8] mb-1">إفادة المتهم أمام المحكمة</p>
+                      <p className="text-sm text-[#E8EEFF] leading-relaxed">
                         «{suspect.courtroomStatement}»
                       </p>
                     </div>
@@ -1082,7 +1082,7 @@ export const InvestigationView: React.FC<InvestigationViewProps> = ({
                 className={`w-full rounded-xl border p-4 text-sm font-bold transition-colors cursor-pointer ${
                   progress.hypothesisChoice === 'acquit_all'
                     ? 'border-[#2C9674] bg-[#12241F] text-[#67D4AC]'
-                    : 'border-[#C9A255]/20 bg-[#171412] text-[#C6BAAB] hover:border-[#2C9674]/50'
+                    : 'border-[#38BDF8]/20 bg-[#172c52] text-[#B8C3E8] hover:border-[#2C9674]/50'
                 }`}
               >
                 {progress.hypothesisChoice === 'acquit_all'
@@ -1094,25 +1094,25 @@ export const InvestigationView: React.FC<InvestigationViewProps> = ({
 
           {/* ─── TAB 5: TIMELINE ─── */}
           {activeTab === 'timeline' && (
-            <div className="rounded-xl border border-[#C9A255]/20 bg-[#171412] p-6 space-y-5">
-              <div className="flex items-center gap-2 text-sm text-[#E5CB94] font-bold">
+            <div className="rounded-xl border border-[#38BDF8]/20 bg-[#172c52] p-6 space-y-5">
+              <div className="flex items-center gap-2 text-sm text-[#C084FC] font-bold">
                 <Clock className="h-4 w-4" />
                 <span>التسلسل الزمني الموثّق للواقعة</span>
               </div>
 
-              <div className="divide-y divide-[#C9A255]/15">
+              <div className="divide-y divide-[#38BDF8]/15">
                 {legalCase.timeline.map((entry, idx) => (
                   <div
                     key={`${entry.time}-${idx}`}
                     className="py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
                   >
                     <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-6">
-                      <span className="font-mono text-sm font-semibold text-[#E5CB94] w-28 shrink-0 tabular-nums">
+                      <span className="font-mono text-sm font-semibold text-[#C084FC] w-28 shrink-0 tabular-nums">
                         {entry.time}
                       </span>
                       <div>
-                        <p className="text-sm font-medium text-[#EFE8DC]">{entry.event}</p>
-                        <p className="text-xs text-[#938678] mt-0.5">
+                        <p className="text-sm font-medium text-[#E8EEFF]">{entry.event}</p>
+                        <p className="text-xs text-[#95aed8] mt-0.5">
                           المصدر: {entry.source}
                           {entry.isDisputed ? ' · نقطة خلاف جوهرية' : ''}
                         </p>
@@ -1124,7 +1124,7 @@ export const InvestigationView: React.FC<InvestigationViewProps> = ({
                       onClick={() =>
                         handlePinNote('زمن', `[${entry.time}] ${entry.event}`, entry.source)
                       }
-                      className="inline-flex items-center gap-1 text-xs text-[#A59889] hover:text-[#E5CB94] cursor-pointer whitespace-nowrap shrink-0 self-start sm:self-center"
+                      className="inline-flex items-center gap-1 text-xs text-[#A4BCE3] hover:text-[#C084FC] cursor-pointer whitespace-nowrap shrink-0 self-start sm:self-center"
                     >
                       <BookmarkPlus className="h-3.5 w-3.5" />
                       <span>تدوين</span>
@@ -1141,9 +1141,9 @@ export const InvestigationView: React.FC<InvestigationViewProps> = ({
               {/* Add Categorized Note Form */}
               <form
                 onSubmit={handleAddManualNote}
-                className="rounded-xl border border-[#C9A255]/25 bg-[#171412] p-5 space-y-4"
+                className="rounded-xl border border-[#38BDF8]/25 bg-[#172c52] p-5 space-y-4"
               >
-                <div className="flex items-center gap-2 text-sm font-bold text-[#E5CB94]">
+                <div className="flex items-center gap-2 text-sm font-bold text-[#C084FC]">
                   <NotebookPen className="h-4 w-4" />
                   <span>إضافة ملاحظة جديدة لملف التحضير</span>
                 </div>
@@ -1156,8 +1156,8 @@ export const InvestigationView: React.FC<InvestigationViewProps> = ({
                       onClick={() => setNoteDraftCategory(cat)}
                       className={`px-3 py-1.5 text-xs rounded-md transition-colors cursor-pointer ${
                         noteDraftCategory === cat
-                          ? 'bg-[#C9A255] text-[#0D0B0A] font-bold'
-                          : 'bg-[#221D19] text-[#C6BAAB] hover:text-[#EFE8DC]'
+                          ? 'bg-[#38BDF8] text-[#0D1D35] font-bold'
+                          : 'bg-[#27336D] text-[#B8C3E8] hover:text-[#E8EEFF]'
                       }`}
                     >
                       {cat}
@@ -1170,13 +1170,13 @@ export const InvestigationView: React.FC<InvestigationViewProps> = ({
                   value={noteDraftText}
                   onChange={(e) => setNoteDraftText(e.target.value)}
                   placeholder="اكتب ملاحظتك حول تناقض، دليل حاسم، أو تسلسل الأحداث..."
-                  className="w-full rounded-lg border border-[#C9A255]/20 bg-[#0F0C0A] p-3 text-sm text-[#EFE8DC] placeholder:text-[#786D61] focus:outline-none focus:border-[#C9A255] resize-none"
+                  className="w-full rounded-lg border border-[#38BDF8]/20 bg-[#0F213D] p-3 text-sm text-[#E8EEFF] placeholder:text-[#809BC9] focus:outline-none focus:border-[#38BDF8] resize-none"
                 />
 
                 <div className="flex justify-end">
                   <button
                     type="submit"
-                    className="rounded-lg bg-[#C9A255] px-5 py-2 text-xs font-bold text-[#0D0B0A] hover:bg-[#D8B56C] cursor-pointer"
+                    className="rounded-lg bg-[#38BDF8] px-5 py-2 text-xs font-bold text-[#0D1D35] hover:bg-[#7DD3FC] cursor-pointer"
                   >
                     حفظ الملاحظة في الملف
                   </button>
@@ -1184,9 +1184,9 @@ export const InvestigationView: React.FC<InvestigationViewProps> = ({
               </form>
 
               {/* Notes List & Filter */}
-              <div className="rounded-xl border border-[#C9A255]/20 bg-[#171412] p-5 space-y-4">
+              <div className="rounded-xl border border-[#38BDF8]/20 bg-[#172c52] p-5 space-y-4">
                 <div className="flex flex-wrap items-center justify-between gap-3">
-                  <h3 className="font-display text-xl font-bold text-[#EFE8DC]">
+                  <h3 className="font-display text-xl font-bold text-[#E8EEFF]">
                     الملاحظات المدوّنة ({filteredNotes.length})
                   </h3>
 
@@ -1196,8 +1196,8 @@ export const InvestigationView: React.FC<InvestigationViewProps> = ({
                       onClick={() => setNoteFilter('all')}
                       className={`px-2.5 py-1 text-xs rounded cursor-pointer ${
                         noteFilter === 'all'
-                          ? 'bg-[#2B241D] text-[#E5CB94] font-bold'
-                          : 'text-[#938678] hover:text-[#EFE8DC]'
+                          ? 'bg-[#3A3380] text-[#C084FC] font-bold'
+                          : 'text-[#95aed8] hover:text-[#E8EEFF]'
                       }`}
                     >
                       الكل
@@ -1209,8 +1209,8 @@ export const InvestigationView: React.FC<InvestigationViewProps> = ({
                         onClick={() => setNoteFilter(cat)}
                         className={`px-2.5 py-1 text-xs rounded cursor-pointer ${
                           noteFilter === cat
-                            ? 'bg-[#2B241D] text-[#E5CB94] font-bold'
-                            : 'text-[#938678] hover:text-[#EFE8DC]'
+                            ? 'bg-[#3A3380] text-[#C084FC] font-bold'
+                            : 'text-[#95aed8] hover:text-[#E8EEFF]'
                         }`}
                       >
                         {cat}
@@ -1220,7 +1220,7 @@ export const InvestigationView: React.FC<InvestigationViewProps> = ({
                 </div>
 
                 {filteredNotes.length === 0 ? (
-                  <p className="text-xs text-[#938678] py-4 text-center">
+                  <p className="text-xs text-[#95aed8] py-4 text-center">
                     لا توجد ملاحظات مسجّلة بعد. استخدم زر «إضافة للملاحظات» في الأدلة أو الشهود، أو اكتب ملاحظتك أعلاه.
                   </p>
                 ) : (
@@ -1228,11 +1228,11 @@ export const InvestigationView: React.FC<InvestigationViewProps> = ({
                     {filteredNotes.map((note) => (
                       <div
                         key={note.id}
-                        className="rounded-lg border border-[#C9A255]/15 bg-[#100D0B] p-4 flex items-start justify-between gap-3"
+                        className="rounded-lg border border-[#38BDF8]/15 bg-[#0F2240] p-4 flex items-start justify-between gap-3"
                       >
                         <div className="space-y-1">
-                          <div className="flex flex-wrap items-center gap-2 text-[11px] text-[#A59889]">
-                            <span className="text-[#E5CB94] font-bold">{note.category}</span>
+                          <div className="flex flex-wrap items-center gap-2 text-[11px] text-[#A4BCE3]">
+                            <span className="text-[#C084FC] font-bold">{note.category}</span>
                             {note.sourceLabel && (
                               <>
                                 <span aria-hidden="true">·</span>
@@ -1242,14 +1242,14 @@ export const InvestigationView: React.FC<InvestigationViewProps> = ({
                             <span aria-hidden="true">·</span>
                             <span className="font-mono tabular-nums">{note.createdAt}</span>
                           </div>
-                          <p className="text-sm text-[#EFE8DC] leading-relaxed">{note.text}</p>
+                          <p className="text-sm text-[#E8EEFF] leading-relaxed">{note.text}</p>
                         </div>
 
                         <button
                           type="button"
                           onClick={() => handleDeleteNote(note.id)}
                           aria-label="حذف الملاحظة"
-                          className="text-[#8E8173] hover:text-[#EC7B7C] p-1 cursor-pointer shrink-0"
+                          className="text-[#8FA8D4] hover:text-[#EC7B7C] p-1 cursor-pointer shrink-0"
                         >
                           <Trash2 className="h-4 w-4" />
                         </button>
@@ -1260,10 +1260,10 @@ export const InvestigationView: React.FC<InvestigationViewProps> = ({
               </div>
 
               {/* Free Scratchpad */}
-              <div className="rounded-xl border border-[#C9A255]/20 bg-[#171412] p-5 space-y-2.5">
+              <div className="rounded-xl border border-[#38BDF8]/20 bg-[#172c52] p-5 space-y-2.5">
                 <label
                   htmlFor="judge-scratchpad"
-                  className="font-display text-lg font-bold text-[#EFE8DC] block"
+                  className="font-display text-lg font-bold text-[#E8EEFF] block"
                 >
                   المسودة الحرة للمرافعة
                 </label>
@@ -1278,7 +1278,7 @@ export const InvestigationView: React.FC<InvestigationViewProps> = ({
                     })
                   }
                   placeholder="صغ مسودة حكمك أو تسلسل الأسئلة التي ستطرحها في الجلسة..."
-                  className="w-full rounded-lg border border-[#C9A255]/20 bg-[#0F0C0A] p-3 text-sm text-[#EFE8DC] placeholder:text-[#786D61] focus:outline-none focus:border-[#C9A255] resize-none"
+                  className="w-full rounded-lg border border-[#38BDF8]/20 bg-[#0F213D] p-3 text-sm text-[#E8EEFF] placeholder:text-[#809BC9] focus:outline-none focus:border-[#38BDF8] resize-none"
                 />
               </div>
             </div>
@@ -1288,23 +1288,23 @@ export const InvestigationView: React.FC<InvestigationViewProps> = ({
         {/* Side Column: Court Preparation Checklist & Unlocked Facts */}
         <aside className="lg:col-span-4 space-y-5">
           {/* Court Readiness Checklist */}
-          <div className="rounded-xl border border-[#C9A255]/25 bg-[#171412] p-5 space-y-4">
+          <div className="rounded-xl border border-[#38BDF8]/25 bg-[#172c52] p-5 space-y-4">
             <div className="flex items-center justify-between gap-2">
               <div className="flex items-center gap-2">
-                <ClipboardCheck className="h-4 w-4 text-[#E5CB94]" />
-                <h3 className="font-display text-xl font-bold text-[#EFE8DC]">
+                <ClipboardCheck className="h-4 w-4 text-[#C084FC]" />
+                <h3 className="font-display text-xl font-bold text-[#E8EEFF]">
                   تجهيز جلسة المحكمة
                 </h3>
               </div>
-              <span className="font-mono text-sm font-bold text-[#E5CB94] tabular-nums">
+              <span className="font-mono text-sm font-bold text-[#C084FC] tabular-nums">
                 {readinessPercent}%
               </span>
             </div>
 
-            <div className="h-1.5 rounded-full bg-[#2A231D] overflow-hidden">
+            <div className="h-1.5 rounded-full bg-[#37327C] overflow-hidden">
               <div
                 className={`h-full transition-all duration-300 ${
-                  readinessPercent === 100 ? 'bg-[#2C9674]' : 'bg-[#C9A255]'
+                  readinessPercent === 100 ? 'bg-[#2C9674]' : 'bg-[#38BDF8]'
                 }`}
                 style={{ width: `${readinessPercent}%` }}
               />
@@ -1316,19 +1316,19 @@ export const InvestigationView: React.FC<InvestigationViewProps> = ({
                   key={item.label}
                   type="button"
                   onClick={() => setActiveTab(item.tab)}
-                  className="w-full flex items-center justify-between gap-2 rounded-lg border border-[#C9A255]/10 bg-[#110E0C] px-3 py-2 text-xs hover:border-[#C9A255]/35 transition-colors cursor-pointer"
+                  className="w-full flex items-center justify-between gap-2 rounded-lg border border-[#38BDF8]/10 bg-[#102442] px-3 py-2 text-xs hover:border-[#38BDF8]/35 transition-colors cursor-pointer"
                 >
                   <span className="flex items-center gap-2 text-right">
                     <CheckCircle2
                       className={`h-3.5 w-3.5 shrink-0 ${
-                        item.done ? 'text-[#67D4AC]' : 'text-[#5A4F44]'
+                        item.done ? 'text-[#67D4AC]' : 'text-[#7063C2]'
                       }`}
                     />
-                    <span className={item.done ? 'text-[#EFE8DC]' : 'text-[#A59889]'}>
+                    <span className={item.done ? 'text-[#E8EEFF]' : 'text-[#A4BCE3]'}>
                       {item.label}
                     </span>
                   </span>
-                  <span className="font-mono text-[11px] text-[#E5CB94] tabular-nums shrink-0">
+                  <span className="font-mono text-[11px] text-[#C084FC] tabular-nums shrink-0">
                     {item.progressText}
                   </span>
                 </button>
@@ -1337,9 +1337,9 @@ export const InvestigationView: React.FC<InvestigationViewProps> = ({
           </div>
 
           {/* Confirmed Contradictions */}
-          <div className="rounded-xl border border-[#C9A255]/20 bg-[#171412] p-5 space-y-3">
+          <div className="rounded-xl border border-[#38BDF8]/20 bg-[#172c52] p-5 space-y-3">
             <div className="flex items-center justify-between">
-              <h3 className="font-display text-lg font-bold text-[#EFE8DC]">
+              <h3 className="font-display text-lg font-bold text-[#E8EEFF]">
                 التناقضات المثبتة
               </h3>
               <span className="font-mono text-xs text-[#67D4AC] tabular-nums">
@@ -1348,7 +1348,7 @@ export const InvestigationView: React.FC<InvestigationViewProps> = ({
             </div>
 
             {progress.unlockedFacts.length === 0 ? (
-              <p className="text-xs leading-relaxed text-[#938678]">
+              <p className="text-xs leading-relaxed text-[#95aed8]">
                 لم يُكشف أي تناقض بعد. اجمع الأدلة وافحصها ثم واجه الشهود بالأدلة الحاسمة.
               </p>
             ) : (
@@ -1370,7 +1370,7 @@ export const InvestigationView: React.FC<InvestigationViewProps> = ({
           <button
             type="button"
             onClick={onEnterCourtroom}
-            className="w-full inline-flex items-center justify-center gap-2 rounded-lg bg-[#C9A255] px-5 py-3 text-sm font-bold text-[#0D0B0A] hover:bg-[#D8B56C] transition-colors cursor-pointer"
+            className="w-full inline-flex items-center justify-center gap-2 rounded-lg bg-[#38BDF8] px-5 py-3 text-sm font-bold text-[#0D1D35] hover:bg-[#7DD3FC] transition-colors cursor-pointer"
           >
             <Gavel className="h-4 w-4" />
             <span>رفع الجلسة والنطق بالحكم</span>
@@ -1386,15 +1386,15 @@ export const InvestigationView: React.FC<InvestigationViewProps> = ({
           aria-modal="true"
           aria-labelledby="confront-modal-title"
         >
-          <div className="w-full max-w-2xl rounded-xl border border-[#C9A255]/40 bg-[#171412] p-6 space-y-5 max-h-[85vh] overflow-y-auto">
-            <div className="flex items-start justify-between gap-4 border-b border-[#C9A255]/15 pb-4">
+          <div className="w-full max-w-2xl rounded-xl border border-[#38BDF8]/40 bg-[#172c52] p-6 space-y-5 max-h-[85vh] overflow-y-auto">
+            <div className="flex items-start justify-between gap-4 border-b border-[#38BDF8]/15 pb-4">
               <div>
-                <p className="text-xs text-[#E5CB94] mb-1">
+                <p className="text-xs text-[#C084FC] mb-1">
                   مواجهة الشاهد: {confrontTarget.witness.name}
                 </p>
                 <h2
                   id="confront-modal-title"
-                  className="font-display text-2xl font-bold text-[#EFE8DC]"
+                  className="font-display text-2xl font-bold text-[#E8EEFF]"
                 >
                   اختر الدليل من حقيبتك لدحض الشهادة
                 </h2>
@@ -1403,21 +1403,21 @@ export const InvestigationView: React.FC<InvestigationViewProps> = ({
                 type="button"
                 onClick={() => setConfrontTarget(null)}
                 aria-label="إغلاق النافذة"
-                className="text-[#A59889] hover:text-[#EFE8DC] p-1 cursor-pointer"
+                className="text-[#A4BCE3] hover:text-[#E8EEFF] p-1 cursor-pointer"
               >
                 <X className="h-5 w-5" />
               </button>
             </div>
 
-            <div className="rounded-lg bg-[#0F0C0A] border border-[#C9A255]/15 p-4">
-              <p className="text-sm text-[#EFE8DC] leading-relaxed">
+            <div className="rounded-lg bg-[#0F213D] border border-[#38BDF8]/15 p-4">
+              <p className="text-sm text-[#E8EEFF] leading-relaxed">
                 «{confrontTarget.statement.text}»
               </p>
             </div>
 
             {collectedEvidenceList.length === 0 ? (
-              <div className="rounded-lg border border-[#C9A255]/20 bg-[#120F0D] p-6 text-center space-y-3">
-                <p className="text-sm text-[#C6BAAB]">
+              <div className="rounded-lg border border-[#38BDF8]/20 bg-[#102544] p-6 text-center space-y-3">
+                <p className="text-sm text-[#B8C3E8]">
                   لم تجمع أي دليل من مسرح الجريمة بعد!
                 </p>
                 <button
@@ -1426,7 +1426,7 @@ export const InvestigationView: React.FC<InvestigationViewProps> = ({
                     setConfrontTarget(null);
                     setActiveTab('scene');
                   }}
-                  className="rounded-lg bg-[#C9A255] px-4 py-2 text-xs font-bold text-[#0D0B0A] cursor-pointer"
+                  className="rounded-lg bg-[#38BDF8] px-4 py-2 text-xs font-bold text-[#0D1D35] cursor-pointer"
                 >
                   الانتقال لمسرح الجريمة
                 </button>
@@ -1440,24 +1440,24 @@ export const InvestigationView: React.FC<InvestigationViewProps> = ({
                       key={ev.id}
                       type="button"
                       onClick={() => handleSubmitConfrontation(ev.id)}
-                      className="w-full text-right rounded-lg border border-[#C9A255]/20 bg-[#201B17] hover:border-[#C9A255] hover:bg-[#29221D] p-4 transition-colors cursor-pointer flex items-start justify-between gap-4"
+                      className="w-full text-right rounded-lg border border-[#38BDF8]/20 bg-[#223666] hover:border-[#38BDF8] hover:bg-[#343178] p-4 transition-colors cursor-pointer flex items-start justify-between gap-4"
                     >
                       <div className="space-y-1">
-                        <div className="flex items-center gap-2 text-xs text-[#D8B56C]">
+                        <div className="flex items-center gap-2 text-xs text-[#7DD3FC]">
                           <span className="font-mono">{ev.code}</span>
                           <span aria-hidden="true">·</span>
                           <span>{ev.category}</span>
                           <span aria-hidden="true">·</span>
-                          <span className={isInspected ? 'text-[#67D4AC]' : 'text-[#A59889]'}>
+                          <span className={isInspected ? 'text-[#67D4AC]' : 'text-[#A4BCE3]'}>
                             {isInspected ? 'مفحوص مخبرياً' : 'غير مفحوص بعد'}
                           </span>
                         </div>
-                        <p className="font-bold text-sm text-[#EFE8DC]">{ev.title}</p>
-                        <p className="text-xs text-[#C6BAAB] leading-relaxed">
+                        <p className="font-bold text-sm text-[#E8EEFF]">{ev.title}</p>
+                        <p className="text-xs text-[#B8C3E8] leading-relaxed">
                           {isInspected ? ev.keyInsight : ev.summary}
                         </p>
                       </div>
-                      <Eye className="h-4 w-4 text-[#C9A255] shrink-0 mt-1" />
+                      <Eye className="h-4 w-4 text-[#38BDF8] shrink-0 mt-1" />
                     </button>
                   );
                 })}

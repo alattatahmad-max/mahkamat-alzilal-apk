@@ -24,7 +24,7 @@ export const OfflineIndicator: React.FC = () => {
   return (
     <div
       role="status"
-      className="fixed bottom-4 left-4 z-50 flex items-center gap-2 rounded-lg border border-[#C9A255]/50 bg-[#1E1915] px-3.5 py-2 text-xs font-medium text-[#E5CB94] shadow-lg"
+      className="fixed bottom-4 left-4 z-50 flex items-center gap-2 rounded-lg border border-[#38BDF8]/50 bg-[#203563] px-3.5 py-2 text-xs font-medium text-[#C084FC] shadow-lg"
     >
       <WifiOff className="h-3.5 w-3.5 shrink-0" />
       <span>وضع دون إنترنت — تعمل القضايا المحفوظة محلياً.</span>
