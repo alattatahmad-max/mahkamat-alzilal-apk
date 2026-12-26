@@ -1,4 +1,4 @@
-import { Capacitor } from '@capacitor/core';
+import { Capacitor, CapacitorHttp } from '@capacitor/core';
 import {
   APP_VERSION_CODE,
   UPDATE_MANIFEST_URL,
@@ -16,6 +16,56 @@ export interface AppVersionInfo {
   updatePageUrl: string;
 }
 
+function parseManifest(raw: unknown): Partial<AppVersionInfo> | null {
+  if (raw && typeof raw === 'object') {
+    return raw as Partial<AppVersionInfo>;
+  }
+  if (typeof raw === 'string' && raw.trim()) {
+    try {
+      const parsed = JSON.parse(raw);
+      return parsed && typeof parsed === 'object' ? (parsed as Partial<AppVersionInfo>) : null;
+    } catch {
+      return null;
+    }
+  }
+  return null;
+}
+
+async function fetchManifestNative(url: string): Promise<Partial<AppVersionInfo> | null> {
+  try {
+    // Use native Android HTTP so missing CORS headers on the live site never block the check.
+    const response = await CapacitorHttp.get({
+      url,
+      connectTimeout: 6000,
+      readTimeout: 6000,
+      headers: {
+        Accept: 'application/json',
+        'Cache-Control': 'no-cache',
+      },
+    });
+    if (response.status < 200 || response.status >= 300) {
+      return null;
+    }
+    return parseManifest(response.data);
+  } catch {
+    const controller = new AbortController();
+    const timeoutId = window.setTimeout(() => controller.abort(), 6000);
+    try {
+      const response = await fetch(url, {
+        method: 'GET',
+        cache: 'no-store',
+        signal: controller.signal,
+      });
+      if (!response.ok) return null;
+      return parseManifest(await response.json());
+    } catch {
+      return null;
+    } finally {
+      window.clearTimeout(timeoutId);
+    }
+  }
+}
+
 /**
  * Checks the live version manifest when running inside the standalone Android APK.
  * Silently returns null on web/PWA (auto-updates via SW) or when offline.
@@ -25,18 +75,10 @@ export async function checkForAppUpdate(): Promise<AppVersionInfo | null> {
     return null;
   }
 
-  const controller = new AbortController();
-  const timeoutId = window.setTimeout(() => controller.abort(), 6000);
-
   try {
-    const response = await fetch(`${UPDATE_MANIFEST_URL}?t=${Date.now()}`, {
-      method: 'GET',
-      cache: 'no-store',
-      signal: controller.signal,
-    });
-    if (!response.ok) return null;
+    const data = await fetchManifestNative(`${UPDATE_MANIFEST_URL}?t=${Date.now()}`);
+    if (!data) return null;
 
-    const data = (await response.json()) as Partial<AppVersionInfo>;
     const remoteCode = Number(data.versionCode);
     if (!Number.isFinite(remoteCode) || remoteCode <= APP_VERSION_CODE) {
       return null;
@@ -67,7 +109,5 @@ export async function checkForAppUpdate(): Promise<AppVersionInfo | null> {
     };
   } catch {
     return null;
-  } finally {
-    window.clearTimeout(timeoutId);
   }
 }

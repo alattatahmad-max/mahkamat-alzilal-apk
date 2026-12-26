@@ -1,12 +1,12 @@
 {
-  "version": "2.1.0",
-  "versionCode": 6,
+  "version": "2.2.0",
+  "versionCode": 7,
   "forceUpdate": false,
-  "releaseDate": "2026-12-24",
+  "releaseDate": "2026-12-26",
   "notes": [
-    "توسيع سلّم المستويات إلى 100 مستوى مع 17 مرحلة ورتبة قضائية جديدة حتى «أسطورة العدالة المطلقة».",
-    "موازنة تصاعد نقاط الخبرة والمكافآت ومخاطر السمعة تلقائياً عبر المستويات من 1 إلى 100.",
-    "إضافة 8 أنماط قضايا متنوعة و3 قضايا مصممة يدوياً جديدة بمستوى تحدٍ أعلى."
+    "إضافة أيقونة رسمية جديدة للتطبيق بميزان العدالة ومطرقة القضاء الذهبية.",
+    "إصلاح فحص التحديثات التلقائي داخل تطبيق الأندرويد ليعمل بدون قيود CORS وعند العودة للتطبيق.",
+    "تضمين سلّم المستويات حتى المستوى 100 وتنوع أنماط القضايا."
   ],
   "downloadUrl": "https://github.com/alattatahmad-max/mahkamat-alzilal-apk/releases/latest/download/mahkamat-alzilal-standalone.apk",
   "fallbackPageUrl": "https://github.com/alattatahmad-max/mahkamat-alzilal-apk/releases/latest",

@@ -89,21 +89,30 @@ jobs:
 
       - name: Apply app icons and dark obsidian theme colors
         run: |
-          mkdir -p android/app/src/main/res/mipmap-xxxhdpi
           mkdir -p android/app/src/main/res/values
-          if [ -f "public/pwa-512x512.png" ]; then
-            cp public/pwa-512x512.png android/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png
-            cp public/pwa-512x512.png android/app/src/main/res/mipmap-xxxhdpi/ic_launcher_round.png
-          fi
-          if [ -f "public/pwa-maskable-512x512.png" ]; then
-            cp public/pwa-maskable-512x512.png android/app/src/main/res/mipmap-xxxhdpi/ic_launcher_foreground.png
-          elif [ -f "public/pwa-512x512.png" ]; then
-            cp public/pwa-512x512.png android/app/src/main/res/mipmap-xxxhdpi/ic_launcher_foreground.png
-          fi
+          for density in mdpi hdpi xhdpi xxhdpi xxxhdpi; do
+            dir="android/app/src/main/res/mipmap-${density}"
+            mkdir -p "$dir"
+            if [ "$density" = "xxxhdpi" ] && [ -f "public/pwa-512x512.png" ]; then
+              cp public/pwa-512x512.png "$dir/ic_launcher.png"
+              cp public/pwa-512x512.png "$dir/ic_launcher_round.png"
+            elif [ -f "public/pwa-192x192.png" ]; then
+              cp public/pwa-192x192.png "$dir/ic_launcher.png"
+              cp public/pwa-192x192.png "$dir/ic_launcher_round.png"
+            elif [ -f "public/pwa-512x512.png" ]; then
+              cp public/pwa-512x512.png "$dir/ic_launcher.png"
+              cp public/pwa-512x512.png "$dir/ic_launcher_round.png"
+            fi
+            if [ -f "public/pwa-maskable-512x512.png" ]; then
+              cp public/pwa-maskable-512x512.png "$dir/ic_launcher_foreground.png"
+            elif [ -f "public/pwa-512x512.png" ]; then
+              cp public/pwa-512x512.png "$dir/ic_launcher_foreground.png"
+            fi
+          done
           printf '%s\n' \
             '<?xml version="1.0" encoding="utf-8"?>' \
             '<resources>' \
-            '    <color name="ic_launcher_background">#0D0B0A</color>' \
+            '    <color name="ic_launcher_background">#161E2A</color>' \
             '</resources>' > android/app/src/main/res/values/ic_launcher_background.xml
           printf '%s\n' \
             '<?xml version="1.0" encoding="utf-8"?>' \

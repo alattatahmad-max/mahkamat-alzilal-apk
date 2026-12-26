@@ -124,16 +124,26 @@ export default function App() {
     courtroomAudio.setEnabled(profile.soundEnabled);
   }, [profile.soundEnabled]);
 
-  // Check for a newer standalone Android APK on launch (no-op on web/PWA)
+  // Check for a newer standalone Android APK on launch and resume (no-op on web/PWA)
   useEffect(() => {
     let active = true;
-    checkForAppUpdate().then((info) => {
-      if (active && info) {
-        setAvailableUpdate(info);
+    const runCheck = () => {
+      checkForAppUpdate().then((info) => {
+        if (active && info) {
+          setAvailableUpdate(info);
+        }
+      });
+    };
+    runCheck();
+    const handleVisibility = () => {
+      if (document.visibilityState === 'visible') {
+        runCheck();
       }
-    });
+    };
+    document.addEventListener('visibilitychange', handleVisibility);
     return () => {
       active = false;
+      document.removeEventListener('visibilitychange', handleVisibility);
     };
   }, []);
 
