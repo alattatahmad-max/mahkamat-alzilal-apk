@@ -1,8 +1,6 @@
 import React from 'react';
-import { Loader2, Star, UserCheck } from 'lucide-react';
+import { Loader2, Scale, Star, UserCheck } from 'lucide-react';
 import { GameView, JudgeProfile } from '../types/game';
-import { COURT_IMAGES } from '../data/cases';
-import { SafeImage } from './SafeImage';
 
 export interface TopBarAuthUser {
   displayName: string | null;
@@ -52,18 +50,14 @@ export const TopBar: React.FC<TopBarProps> = ({
   return (
     <header className="sticky top-0 z-40 border-b border-[#38BDF8]/20 bg-[#0D1D35]/95 backdrop-blur-md">
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-8 px-4 sm:px-6 lg:px-8">
-        {/* Zone 1: Emblem-only mark (no game title text) */}
+        {/* Zone 1: Minimal home navigation button (no app icon/emblem or title text) */}
         <button
           type="button"
           onClick={() => onNavigate('HOME')}
           aria-label="العودة إلى ساحة المحكمة"
-          className="flex items-center justify-center rounded-full border border-[#38BDF8]/45 p-0.5 hover:border-[#C084FC] transition-colors shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#38BDF8]"
+          className="flex h-9 w-9 items-center justify-center rounded-lg border border-[#38BDF8]/35 bg-[#172C52] text-[#7DD3FC] hover:border-[#C084FC] hover:text-[#C084FC] transition-colors shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#38BDF8]"
         >
-          <SafeImage
-            src={COURT_IMAGES.emblem}
-            alt="شعار المحكمة"
-            className="h-9 w-9 rounded-full object-cover"
-          />
+          <Scale className="h-4.5 w-4.5" />
         </button>
 
         {/* Zone 2: 4 clean single-line navigation links */}

@@ -1,12 +1,11 @@
 {
-  "version": "2.3.0",
-  "versionCode": 8,
+  "version": "2.3.1",
+  "versionCode": 9,
   "forceUpdate": false,
-  "releaseDate": "2026-12-26",
+  "releaseDate": "2026-12-27",
   "notes": [
-    "تصميم داخلي جديد بالكامل بدرجات الأزرق السماوي والبنفسجي الهادئ لراحة أكبر أثناء اللعب.",
-    "تناسق الألوان الجديدة في القضايا والتحقيق والمحكمة ونافذة التحديث وصفحة الخصوصية.",
-    "تتضمن جميع تحسينات الإصدار السابق: الأيقونة الرسمية الجديدة والـ 100 مستوى وإصلاح التحديث التلقائي."
+    "إزالة أيقونة التطبيق من داخل واجهة اللعبة لتصبح الشاشات أنظف وأكثر اتساعاً.",
+    "تتضمن التصميم الجديد بالأزرق السماوي والبنفسجي وجميع المميزات السابقة."
   ],
   "downloadUrl": "https://github.com/alattatahmad-max/mahkamat-alzilal-apk/releases/latest/download/mahkamat-alzilal-standalone.apk",
   "fallbackPageUrl": "https://github.com/alattatahmad-max/mahkamat-alzilal-apk/releases/latest",

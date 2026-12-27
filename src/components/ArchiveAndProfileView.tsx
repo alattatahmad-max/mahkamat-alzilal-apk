@@ -13,14 +13,12 @@ import {
   XCircle,
 } from 'lucide-react';
 import { JudgeProfile, LegalCase } from '../types/game';
-import { COURT_IMAGES } from '../data/cases';
 import {
   JUDICIAL_RANK_MILESTONES,
   MAX_LEVEL,
   getLevelProgressPercent,
   getReputationTier,
 } from '../utils/reputation';
-import { SafeImage } from './SafeImage';
 import { PWAInstallButton } from './PWAInstallButton';
 
 // ─────────────────────────────────────────────
@@ -209,12 +207,6 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
     <div className="animate-chamber mx-auto max-w-5xl px-4 sm:px-6 lg:px-8 py-8 pb-16 space-y-8">
       {/* Top Profile Identity */}
       <div className="rounded-xl border border-[#38BDF8]/25 bg-[#1E335F] p-6 sm:p-8 flex flex-col sm:flex-row items-start sm:items-center gap-6">
-        <SafeImage
-          src={COURT_IMAGES.emblem}
-          alt="شعار القاضي"
-          className="h-24 w-24 rounded-full border-2 border-[#38BDF8]/55 object-cover shrink-0"
-          fallbackLabel="شعار"
-        />
 
         <div className="flex-1 space-y-3 w-full">
           <div className="flex flex-wrap items-center gap-2 text-xs text-[#7DD3FC]">

@@ -63,17 +63,10 @@ export const HomeView: React.FC<HomeViewProps> = ({
           {/* Narrative & Primary Call to Action */}
           <div className="lg:col-span-6 flex flex-col justify-between rounded-xl border border-[#38BDF8]/20 bg-[#172c52] p-7 sm:p-10">
             <div className="space-y-5">
-              <div className="flex items-center gap-3">
-                <SafeImage
-                  src={COURT_IMAGES.emblem}
-                  alt="شعار القاضي"
-                  className="h-12 w-12 rounded-full border border-[#38BDF8]/45 object-cover shrink-0"
-                />
-                <div className="flex flex-wrap items-center gap-2 text-xs text-[#7DD3FC]">
-                  <span>{currentRank.title}</span>
-                  <span aria-hidden="true">·</span>
-                  <span className="tabular-nums">المستوى {profile.level} / 100</span>
-                </div>
+              <div className="flex flex-wrap items-center gap-2 text-xs text-[#7DD3FC]">
+                <span>{currentRank.title}</span>
+                <span aria-hidden="true">·</span>
+                <span className="tabular-nums">المستوى {profile.level} / 100</span>
               </div>
 
               <h1 className="font-display text-4xl sm:text-5xl font-bold leading-[1.2] text-[#F0F4FF] [text-wrap:balance]">
