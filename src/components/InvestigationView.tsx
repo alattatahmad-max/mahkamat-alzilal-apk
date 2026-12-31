@@ -199,7 +199,7 @@ export const InvestigationView: React.FC<InvestigationViewProps> = ({
     });
 
     setFeedback({
-      type: item.isRedHerring ? 'info' : 'success',
+      type: 'info',
       title: `اكتمل الفحص المخبري: ${item.title}`,
       body: item.keyInsight,
     });
@@ -306,10 +306,21 @@ export const InvestigationView: React.FC<InvestigationViewProps> = ({
     if (!chosenEvidence) return;
 
     const isRightEvidence = statement.contradictedByEvidenceId === evidenceId;
-    const needsInspection = Boolean(statement.requiresDeepInspection);
     const isInspected = inspectedSet.has(evidenceId);
 
-    if (isRightEvidence && (!needsInspection || isInspected)) {
+    if (!isInspected) {
+      courtroomAudio.playMistake();
+      setShakeKey((k) => k + 1);
+      setFeedback({
+        type: 'info',
+        title: 'دليل غير مفحوص مخبرياً',
+        body: `ترفض المحكمة الاستشهاد بدليل «${chosenEvidence.title}» قبل إتمام فحصه المعمّق في حقيبة الأدلة — الفحص وحده لا يثبت صلاحيته لدحض هذه الإفادة.`,
+      });
+      setConfrontTarget(null);
+      return;
+    }
+
+    if (isRightEvidence) {
       courtroomAudio.playContradiction();
       const alreadyExposed = exposedSet.has(statement.id);
       const nextExposed = alreadyExposed
@@ -358,18 +369,6 @@ export const InvestigationView: React.FC<InvestigationViewProps> = ({
       return;
     }
 
-    if (isRightEvidence && needsInspection && !isInspected) {
-      courtroomAudio.playMistake();
-      setShakeKey((k) => k + 1);
-      setFeedback({
-        type: 'info',
-        title: 'الدليل يحتاج إلى فحص مخبري أولاً',
-        body: `لا يمكن إثبات التناقض بدليل «${chosenEvidence.title}» قبل إجراء الفحص المعمّق له في تبويب حقيبة الأدلة.`,
-      });
-      setConfrontTarget(null);
-      return;
-    }
-
     courtroomAudio.playMistake();
     setShakeKey((k) => k + 1);
     onUpdateProgress({
@@ -378,10 +377,8 @@ export const InvestigationView: React.FC<InvestigationViewProps> = ({
     });
     setFeedback({
       type: 'error',
-      title: 'اعتراض مرفوض — الدليل لا يدحض هذه الشهادة',
-      body:
-        statement.wrongEvidenceHint ??
-        'راجع الأدلة المفحوصة والجدول الزمني ثم حاول المواجهة بالدليل المطابق.',
+      title: 'اعتراض مرفوض — الدليل لا يدحض هذه الإفادة',
+      body: 'لا يوجد تعارض مباشر وقاطع بين الدليل المقدم وهذه الشهادة. قارن الأوقات والأسماء والنتائج المخبرية بعناية قبل المواجهة مجدداً.',
     });
     setConfrontTarget(null);
   };
@@ -772,8 +769,8 @@ export const InvestigationView: React.FC<InvestigationViewProps> = ({
                             <p className="text-sm leading-relaxed text-[#E3EFEA]">
                               {item.deepInspectionNote}
                             </p>
-                            <p className="text-xs font-bold text-[#C084FC] pt-1">
-                              الخلاصة: {item.keyInsight}
+                            <p className="text-xs font-bold text-[#7DD3FC] pt-1">
+                              قراءة فنية: {item.keyInsight}
                             </p>
                           </div>
                         )}
@@ -842,7 +839,7 @@ export const InvestigationView: React.FC<InvestigationViewProps> = ({
                     >
                       <span>{w.name}</span>
                       <span className="text-[11px] font-mono text-[#95aed8]">
-                        {exposedCount > 0 ? `(${exposedCount} تناقض)` : w.credibilityLabel}
+                        {exposedCount > 0 ? `(${exposedCount} تناقض)` : 'قيد التقييم'}
                       </span>
                     </button>
                   );
@@ -861,17 +858,11 @@ export const InvestigationView: React.FC<InvestigationViewProps> = ({
                         <span>{selectedWitness.role}</span>
                         <span aria-hidden="true">·</span>
                         <span>
-                          المصداقية المبدئية:{' '}
-                          <strong
-                            className={
-                              selectedWitness.credibilityLabel === 'مرتفعة'
-                                ? 'text-[#67D4AC]'
-                                : selectedWitness.credibilityLabel === 'مشبوهة'
-                                ? 'text-[#EC7B7C]'
-                                : 'text-[#C084FC]'
-                            }
-                          >
-                            {selectedWitness.credibilityLabel}
+                          الحالة القضائية:{' '}
+                          <strong className="text-[#C084FC]">
+                            {selectedWitness.statements.some((s) => exposedSet.has(s.id))
+                              ? 'ثبت تناقض في إفادته'
+                              : 'قيد التحقق'}
                           </strong>
                         </span>
                       </div>
@@ -1114,7 +1105,6 @@ export const InvestigationView: React.FC<InvestigationViewProps> = ({
                         <p className="text-sm font-medium text-[#E8EEFF]">{entry.event}</p>
                         <p className="text-xs text-[#95aed8] mt-0.5">
                           المصدر: {entry.source}
-                          {entry.isDisputed ? ' · نقطة خلاف جوهرية' : ''}
                         </p>
                       </div>
                     </div>

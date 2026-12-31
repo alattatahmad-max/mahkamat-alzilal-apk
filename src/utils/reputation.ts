@@ -231,15 +231,15 @@ export function evaluateVerdict({
     isCorrect = true;
   }
 
-  // Stricter proof requirement: expose all contradictions and inspect at least 75% of decisive clues
-  const minimumEvidenceNeeded = Math.max(1, Math.ceil(totalDecisive * 0.75));
+  // Extreme rigor: expose every contradiction and inspect 100% of decisive clues
+  const minimumEvidenceNeeded = totalDecisive;
   const isWellFounded =
     contradictionsFound >= totalContradictions &&
     decisiveEvidenceChecked >= minimumEvidenceNeeded;
   const isHasty = !isWellFounded;
 
-  // Every wrong objection in cross-examination costs 4 reputation points
-  const mistakePenalty = progress.mistakeCount * 4;
+  // Every wrong objection in cross-examination costs 6 reputation points
+  const mistakePenalty = progress.mistakeCount * 6;
 
   let reputationDelta = 0;
   let xpEarned = 0;

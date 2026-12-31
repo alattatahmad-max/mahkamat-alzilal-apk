@@ -37,7 +37,7 @@ export const CourtroomView: React.FC<CourtroomViewProps> = ({
   const totalContradictions = legalCase.solution.totalContradictions;
   const isReadyToRule =
     contradictionsFound >= totalContradictions &&
-    decisiveChecked >= Math.max(1, Math.ceil(totalDecisive * 0.75));
+    decisiveChecked >= totalDecisive;
 
   const selectedSuspect =
     selectedChoice && selectedChoice !== 'acquit_all'

@@ -176,41 +176,41 @@ interface DifficultyProfile {
 function getDifficultyProfile(level: number): DifficultyProfile {
   if (level <= 1) {
     return {
-      difficultyScore: 2,
-      difficultyLabel: 'مبتدئ متقدم',
-      wrongfulConvictionPenalty: 30,
-      wrongfulAcquittalPenalty: 22,
-      reputationGainOnCorrect: 4,
-      baseXpReward: 120,
-      suspectCount: 3,
-      maxMistakes: 2,
-      includeThirdContradiction: false,
-      includeExtraEvidence: false,
+      difficultyScore: 4,
+      difficultyLabel: 'متقدم',
+      wrongfulConvictionPenalty: 44,
+      wrongfulAcquittalPenalty: 34,
+      reputationGainOnCorrect: 7,
+      baseXpReward: 210,
+      suspectCount: 4,
+      maxMistakes: 1,
+      includeThirdContradiction: true,
+      includeExtraEvidence: true,
     };
   }
   if (level === 2) {
     return {
-      difficultyScore: 3,
-      difficultyLabel: 'متوسط',
-      wrongfulConvictionPenalty: 35,
-      wrongfulAcquittalPenalty: 26,
-      reputationGainOnCorrect: 5,
-      baseXpReward: 165,
-      suspectCount: 3,
-      maxMistakes: 2,
+      difficultyScore: 4,
+      difficultyLabel: 'متقدم',
+      wrongfulConvictionPenalty: 48,
+      wrongfulAcquittalPenalty: 36,
+      reputationGainOnCorrect: 8,
+      baseXpReward: 255,
+      suspectCount: 4,
+      maxMistakes: 1,
       includeThirdContradiction: true,
-      includeExtraEvidence: false,
+      includeExtraEvidence: true,
     };
   }
   if (level === 3) {
     return {
-      difficultyScore: 3,
-      difficultyLabel: 'متوسط',
-      wrongfulConvictionPenalty: 38,
-      wrongfulAcquittalPenalty: 30,
-      reputationGainOnCorrect: 6,
-      baseXpReward: 215,
-      suspectCount: 3,
+      difficultyScore: 5,
+      difficultyLabel: 'خبير',
+      wrongfulConvictionPenalty: 50,
+      wrongfulAcquittalPenalty: 38,
+      reputationGainOnCorrect: 9,
+      baseXpReward: 300,
+      suspectCount: 4,
       maxMistakes: 1,
       includeThirdContradiction: true,
       includeExtraEvidence: true,
@@ -218,12 +218,12 @@ function getDifficultyProfile(level: number): DifficultyProfile {
   }
   if (level === 4) {
     return {
-      difficultyScore: 4,
-      difficultyLabel: 'متقدم',
-      wrongfulConvictionPenalty: 42,
-      wrongfulAcquittalPenalty: 33,
-      reputationGainOnCorrect: 7,
-      baseXpReward: 270,
+      difficultyScore: 5,
+      difficultyLabel: 'خبير',
+      wrongfulConvictionPenalty: 52,
+      wrongfulAcquittalPenalty: 42,
+      reputationGainOnCorrect: 10,
+      baseXpReward: 345,
       suspectCount: 4,
       maxMistakes: 1,
       includeThirdContradiction: true,
@@ -233,11 +233,11 @@ function getDifficultyProfile(level: number): DifficultyProfile {
   if (level === 5) {
     return {
       difficultyScore: 5,
-      difficultyLabel: 'خبير',
-      wrongfulConvictionPenalty: 46,
-      wrongfulAcquittalPenalty: 36,
-      reputationGainOnCorrect: 8,
-      baseXpReward: 330,
+      difficultyLabel: 'قاضي القضاة',
+      wrongfulConvictionPenalty: 56,
+      wrongfulAcquittalPenalty: 45,
+      reputationGainOnCorrect: 11,
+      baseXpReward: 390,
       suspectCount: 4,
       maxMistakes: 1,
       includeThirdContradiction: true,
@@ -248,10 +248,10 @@ function getDifficultyProfile(level: number): DifficultyProfile {
   return {
     difficultyScore: 5,
     difficultyLabel: level >= 100 ? 'أسطورة العدالة' : 'قاضي القضاة',
-    wrongfulConvictionPenalty: Math.min(64, 48 + Math.floor(extraLevels / 6)),
-    wrongfulAcquittalPenalty: Math.min(50, 38 + Math.floor(extraLevels / 8)),
-    reputationGainOnCorrect: Math.min(14, 9 + Math.floor(extraLevels / 18)),
-    baseXpReward: 395 + extraLevels * 22,
+    wrongfulConvictionPenalty: Math.min(72, 58 + Math.floor(extraLevels / 5)),
+    wrongfulAcquittalPenalty: Math.min(58, 46 + Math.floor(extraLevels / 7)),
+    reputationGainOnCorrect: Math.min(14, 11 + Math.floor(extraLevels / 20)),
+    baseXpReward: 430 + extraLevels * 24,
     suspectCount: 4,
     maxMistakes: 1,
     includeThirdContradiction: true,
@@ -265,19 +265,16 @@ function getDifficultyProfile(level: number): DifficultyProfile {
  */
 function pickDeceptiveCredibility(
   role: 'culprit' | 'red_herring' | 'neutral',
-  hardMode: boolean,
+  _hardMode: boolean,
   rand: () => number,
 ): 'مرتفعة' | 'متوسطة' | 'مشبوهة' {
   if (role === 'culprit') {
-    if (hardMode) {
-      return rand() < 0.45 ? 'مرتفعة' : 'متوسطة';
-    }
-    return rand() < 0.35 ? 'متوسطة' : rand() < 0.7 ? 'مرتفعة' : 'مشبوهة';
+    return rand() < 0.72 ? 'مرتفعة' : 'متوسطة';
   }
   if (role === 'red_herring') {
-    return rand() < 0.65 ? 'مشبوهة' : 'متوسطة';
+    return rand() < 0.78 ? 'مشبوهة' : 'متوسطة';
   }
-  return rand() < 0.55 ? 'متوسطة' : 'مرتفعة';
+  return rand() < 0.5 ? 'متوسطة' : 'مرتفعة';
 }
 
 interface BuiltScenario {
@@ -552,14 +549,14 @@ function buildCyberFraud(ctx: BuildContext): BuiltScenario {
         topic: 'مسار الشبكة',
         question: 'كيف يمكن تفسير مرور الحزم عبر عنوان داخلي موثّق داخل الطابق السابع؟',
         answer: 'الشبكة واسعة وقد تتعرض للتلاعب... لست مسؤولاً عن كل إشارة يظهرها الموجّه.',
-        observation: 'يقلل من أهمية تتبع عناوين الـ MAC؛ افحص سجل الموجّه بدقة.',
+        observation: 'أدلى بإجابة تقنية واثقة دون تفصيل المعرّفات الفيزيائية للأجهزة.',
       },
       {
         id: `q-${caseId}-m2`,
         topic: 'التوقيت التقني',
         question: `أين كنت بالضبط ما بين ${t0} و${t2}؟`,
         answer: 'كنت أنهي مهامي اليومية بعيداً عن غرفة الخوادم ولم أستخدم أي ذاكرة خارجية.',
-        observation: 'قارن إجابته بنتيجة تحليل ذاكرة USB وسجل حرارة الغرفة.',
+        observation: 'نفى تواجده بشكل مطلق؛ تبقى المطابقة مع السجلات الزمنية رهن الفحص.',
       },
     ],
     'wit-red': [
@@ -568,7 +565,7 @@ function buildCyberFraud(ctx: BuildContext): BuiltScenario {
         topic: 'سرعة التوتر',
         question: 'لماذا تبدو متوتراً عند ذكر الرسائل الإلكترونية قبل يومين؟',
         answer: 'هناك أخطاء إدارية صغيرة يخشى كل موظف أن تُفسّر خطأً في تحقيق جنائي!',
-        observation: 'قد يكون يخفي إهمالاً شخصياً لا صلة له بالجريمة الأصلية — تحقّق قبل أن تتهمه.',
+        observation: 'اعترف بمخالفة إجرائية شخصية؛ فصلها عن الواقعة الأصلية يتطلب دليلاً قاطعاً.',
       },
     ],
     'wit-expert': [
@@ -815,14 +812,14 @@ function buildForgedDocument(ctx: BuildContext): BuiltScenario {
         topic: 'تفاصيل التوقيع',
         question: `هل تذكر أين كان صاحب الصك قبل يوم ${dateForged} مباشرة؟`,
         answer: 'لا أتذكر تفاصيل سفره، كل ما أعرفه أنه حضر معي صباح ذلك اليوم للتوقيع.',
-        observation: 'قارن ادعاءه ببيان المعبر الحدودي الرسمي.',
+        observation: 'إجابة ثابتة حول تواريخ السفر والتوقيع.',
       },
       {
         id: `q-${caseId}-f2`,
         topic: 'الأجهزة الخاصة',
         question: 'هل تملك طابعة ليزر حديثة في منزلك أو مكتبك؟',
         answer: 'نعم كأي رجل أعمال، لكنني لا أستعملها في المعاملات العقارية الرسمية.',
-        observation: 'افحص نقاط التتبع المجهري على الوثيقة للتثبت من مصدرها.',
+        observation: 'لم يجزم بمصدر طباعة النسخة المعروضة في النزاع.',
       },
     ],
     'wit-clerk': [
@@ -831,7 +828,7 @@ function buildForgedDocument(ctx: BuildContext): BuiltScenario {
         topic: 'دفتر الترقيم',
         question: 'هل حدث أي خطأ إداري في إغلاق المعاملات الملغاة هذا الشهر؟',
         answer: 'كلنا بشر وقد يسهو الموظف، لكن الدفتر سليم عموماً ولا علاقة له بأي جريمة.',
-        observation: 'راجع سجل الترقيم المتسلسل للتحقق من الفجوات المخفية.',
+        observation: 'أشارت إلى ثغرة تنظيمية متكررة في الترقيم اليومي.',
       },
     ],
   };
@@ -1107,7 +1104,7 @@ function buildArsonOrAccident(ctx: BuildContext): BuiltScenario {
         topic: 'جولة الفحص',
         question: 'هل اختبرت درجة حرارة الكابل الرئيسي فعلياً الأسبوع الماضي؟',
         answer: 'أُجريت المراجعة المعتادة... يعني، لم ألاحظ حينها شيئاً يبدو طارئاً.',
-        observation: 'تهرّب واضح؛ راجع دفتر الصيانة للتحقق من صدق توقيعه.',
+        observation: 'تحفظ في ذكر تفاصيل الفحص الميداني دون نفي قاطع.',
       },
     ],
     'wit-key': [
@@ -1116,7 +1113,7 @@ function buildArsonOrAccident(ctx: BuildContext): BuiltScenario {
         topic: 'المسرعات الكيميائية',
         question: 'هل تُخزَّن أي مذيبات صناعية أو مواد مشتعلة داخل الموقع؟',
         answer: 'إطلاقاً، المواد المخزّنة كلها غير قابلة للاشتعال الذاتي.',
-        observation: 'قارن هذه الإفادة بنتائج التحليل الكيميائي للعينات.',
+        observation: 'شهادة حسية أولية لا تحسم سبب الاشتعال بمفردها.',
       },
     ],
   };
@@ -1394,7 +1391,7 @@ function buildPoisonMystery(ctx: BuildContext): BuiltScenario {
         topic: 'الوصول للممر',
         question: `أين كنت عند الساعة ${t1} قبل سقوط الضحية؟`,
         answer: 'كنت مشغولاً بالاتصال الهاتفي أو مراجعة الأوراق بعيداً عن ممر الضيافة.',
-        observation: 'راجع سجل ممر تقديم الضيافة وقارنه بساعة الامتصاص الطبي.',
+        observation: 'إجابة ثابتة تلتزم بتسلسل التحضير الرسمي.',
       },
     ],
     'wit-chef': [
@@ -1403,7 +1400,7 @@ function buildPoisonMystery(ctx: BuildContext): BuiltScenario {
         topic: 'سلسلة التقديم',
         question: 'هل مرّ أحدٌ بالقرب من الصينية قبل دخولها إلى صالة الضيوف؟',
         answer: 'الممر هادئ عادة، ولا يفترض أن يتوقف أحدٌ عند الطاولة الجانبية.',
-        observation: 'إجابة غير جازمة؛ تحقّق من حساس الباب الداخلي.',
+        observation: 'وُثقت فجوة مراقبة وجيزة أثناء إعداد الضيافة.',
       },
     ],
   };
@@ -1636,7 +1633,7 @@ function buildEmbezzlement(ctx: BuildContext): BuiltScenario {
         topic: 'التحقق المالي',
         question: 'هل يستطيع المدقق الاحتفاظ بنسخة احتياطية من أداة التوقيع البنكي؟',
         answer: 'نظرياً لا يجوز إلا بتفويض قديم... لكن لم أستعمل شيئاً خارج ساعات العمل.',
-        observation: 'راجع سجل SWIFT وبصمة المصعد بعد الدوام.',
+        observation: 'نفي مطلق لإجراء التحويل أو استخدام المصعد ليلاً.',
       },
     ],
     'wit-proc': [
@@ -1645,7 +1642,7 @@ function buildEmbezzlement(ctx: BuildContext): BuiltScenario {
         topic: 'الموردون',
         question: 'لماذا لم تُفصحي عن علاقتك بأحد الموردين في نموذج النزاهة؟',
         answer: 'أخشى أن يُساء فهم ذلك... لكنني متأكدة من وصول كل البضائع.',
-        observation: 'مخالفة إدارية محتملة — ميّز بينها وبين الاختلاس الليلي.',
+        observation: 'إقرار بمخالفة إدارية شكلية لا يثبت بذاته وقوع اختلاس.',
       },
     ],
   };
@@ -1870,7 +1867,7 @@ function buildHitAndRun(ctx: BuildContext): BuiltScenario {
         topic: 'مسار السيارة',
         question: 'هل غادرتِ حيّك السكني في المساء أو في الصباح الباكر؟',
         answer: 'بقيت في المنزل مساءً، ولم أُخرج السيارة إلا في وقت متأخر من صباح اليوم التالي.',
-        observation: 'قارن إجابتها ببرج الاتصالات وإيصال ورشة الإصلاح.',
+        observation: 'نفت التواجد في الموقع واللجوء إلى أي ورشة إصلاح.',
       },
     ],
     'wit-suv': [
@@ -1879,7 +1876,7 @@ function buildHitAndRun(ctx: BuildContext): BuiltScenario {
         topic: 'حالة المصد',
         question: 'ما سبب وجود خدش واضح على مقدمة سيارتك؟',
         answer: 'موقف بسيط قديم... ويمكن التحقق من ذلك بسهولة في شركة التأمين.',
-        observation: 'افحص ملف التأمين للتحقق من عمر الخدش.',
+        observation: 'ذكر وجود توثيق زمني مسبق يحتاج إلى مطابقة.',
       },
     ],
   };
@@ -2105,7 +2102,7 @@ function buildLockedRoomHeist(ctx: BuildContext): BuiltScenario {
         topic: 'مفاتيح السطح',
         question: 'من يملك المفاتيح السداسية الخاصة بفك مجاري التهوية فوق القاعة؟',
         answer: 'هي معي بحكم عملي، لكن المجرى مقفل ولا يتسع للاستخدام غير الرسمي.',
-        observation: 'راجع فحص مجرى التكييف ومستشعر الرطوبة.',
+        observation: 'تمسك بأن القفل الإلكتروني لم يفتح خلال فترة الغياب.',
       },
     ],
     'wit-rest': [
@@ -2114,7 +2111,7 @@ function buildLockedRoomHeist(ctx: BuildContext): BuiltScenario {
         topic: 'حفظ النسخة',
         question: 'هل تأكدتِ من قفل الخزنة على النسخة المقلدة قبل يوم الحادثة؟',
         answer: 'أظن... يعني، تركتها في مكتب الترميم بعد انتهاء التمرين.',
-        observation: 'تقصير في الحفظ قد يكون سهل سرقتها من الفاعل الحقيقي.',
+        observation: 'أشار إلى احتمال ترك وسيلة الدخول دون رقابة مباشرة.',
       },
     ],
   };
@@ -2316,14 +2313,14 @@ function buildFramedInnocent(ctx: BuildContext): BuiltScenario {
         topic: 'الرسالة المزعومة',
         question: 'هل تحققت من رقم المرسل الفعلي للرسالة التي قدّمتها للمحكمة؟',
         answer: 'يظهر اسم الموظف على الشاشة، وهذا يكفي لاتهامه ولا داعي لتعطيل الوقت!',
-        observation: 'إصرار مريب على منع الفحص التقني للرسالة.',
+        observation: 'اعترض على التوسع في إجراءات الفحص التقني للمستند.',
       },
       {
         id: `q-${caseId}-a2`,
         topic: 'استلام العهدة',
         question: 'من وقع محضر استلام القطعة في الدفتر الأصلي صباح اليوم؟',
         answer: 'الموظفون يستلمون كل شيء عادة... أنا لا أوقع على تفاصيل يومية.',
-        observation: 'افحص ورقة الكربون السفلية لمحضر التسليم.',
+        observation: 'دافع عن النسخة الظاهرة دون معالجة الفروق الفنية المحتملة.',
       },
     ],
   };

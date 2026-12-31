@@ -242,19 +242,18 @@
         id="download-btn"
         class="update-btn"
         href="https://github.com/alattatahmad-max/mahkamat-alzilal-apk/releases/latest/download/mahkamat-alzilal-standalone.apk"
-        download="mahkamat-alzilal-standalone.apk"
         rel="noopener noreferrer"
       >
-        <span>تحديث</span>
+        <span id="download-btn-label">تنزيل ملف APK الآن</span>
       </a>
 
       <div id="download-status" class="status" role="status">
-        بدأ طلب تنزيل ملف التحديث. راقب شريط الإشعارات في هاتفك ثم افتح ملف APK بعد اكتمال التنزيل.
+        إذا لم يظهر إشعار التنزيل خلال 3 ثوانٍ، اضغط «صفحة الإصدارات البديلة» بالأسفل ثم اضغط على ملف mahkamat-alzilal-standalone.apk لتنزيله مباشرةً.
       </div>
 
       <div class="steps">
         <strong>طريقة التثبيت:</strong>
-        1) اضغط على زر «تحديث» لتنزيل الملف · 2) افتح ملف <code>mahkamat-alzilal-standalone.apk</code> · 3) وافق على «تثبيت» (وإن رفض الهاتف التحديث فوق نسخة قديمة، احذف القديمة أولاً ثم ثبّت الجديدة).
+        1) اضغط على زر «تنزيل ملف APK الآن» · 2) افتح ملف <code>mahkamat-alzilal-standalone.apk</code> من الإشعارات أو مجلد التنزيلات · 3) وافق على «تثبيت» فوق النسخة الحالية.
       </div>
 
       <div class="links">
@@ -288,6 +287,7 @@
         var metaEl = document.getElementById('version-meta');
         var listEl = document.getElementById('notes-list');
         var btnEl = document.getElementById('download-btn');
+        var btnLabelEl = document.getElementById('download-btn-label');
         var statusEl = document.getElementById('download-status');
         var releasesEl = document.getElementById('releases-link');
         var actionsEl = document.getElementById('actions-link');
@@ -301,6 +301,8 @@
             statusEl.classList.add('visible');
           });
         }
+
+        var resolvedFromGithub = false;
 
         fetch('/version.json?t=' + Date.now(), { cache: 'no-store' })
           .then(function (res) {
@@ -316,11 +318,11 @@
               metaEl.textContent = text;
             }
             var dl = safeHttps(data.downloadUrl);
-            if (btnEl && dl) {
+            if (btnEl && dl && !resolvedFromGithub) {
               btnEl.setAttribute('href', dl);
             }
             var rel = safeHttps(data.fallbackPageUrl);
-            if (releasesEl && rel) {
+            if (releasesEl && rel && !resolvedFromGithub) {
               releasesEl.setAttribute('href', rel);
             }
             var act = safeHttps(data.actionsUrl);
@@ -347,10 +349,45 @@
                 listEl.removeChild(listEl.firstChild);
               }
               var li = document.createElement('li');
-              li.textContent = 'اضغط على زر «تحديث» بالأسفل لتنزيل أحدث نسخة متاحة.';
+              li.textContent = 'اضغط على زر «تنزيل ملف APK الآن» لتنزيل أحدث نسخة متاحة.';
               listEl.appendChild(li);
             }
           });
+
+        fetch('https://api.github.com/repos/alattatahmad-max/mahkamat-alzilal-apk/releases/latest', {
+          headers: { Accept: 'application/vnd.github+json' },
+          cache: 'no-store'
+        })
+          .then(function (res) {
+            if (!res.ok) throw new Error('HTTP ' + res.status);
+            return res.json();
+          })
+          .then(function (release) {
+            var assets = Array.isArray(release.assets) ? release.assets : [];
+            var apk = null;
+            for (var i = 0; i < assets.length; i++) {
+              if (assets[i] && typeof assets[i].name === 'string' && assets[i].name.toLowerCase().slice(-4) === '.apk') {
+                apk = assets[i];
+                break;
+              }
+            }
+            if (apk) {
+              var direct = safeHttps(apk.browser_download_url);
+              if (btnEl && direct) {
+                btnEl.setAttribute('href', direct);
+                resolvedFromGithub = true;
+              }
+              if (btnLabelEl && typeof apk.size === 'number' && apk.size > 0) {
+                btnLabelEl.textContent = 'تنزيل ملف APK (' + (apk.size / (1024 * 1024)).toFixed(1) + ' MB)';
+              }
+            }
+            var htmlUrl = safeHttps(release.html_url);
+            if (releasesEl && htmlUrl) {
+              releasesEl.setAttribute('href', htmlUrl);
+              resolvedFromGithub = true;
+            }
+          })
+          .catch(function () {});
       })();
     </script>
   </body>
